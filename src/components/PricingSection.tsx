@@ -9,26 +9,39 @@ export function PricingSection() {
   const [billingCycle, setBillingCycle] = useState<"monthly" | "annual">("annual");
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
 
-  const plans = [
-    {
-      id: "starter",
-      name: "Starter",
-      badge: "Estimator & Rep",
-      description: "For solo estimators and commercial reps searching DFW roofs.",
-      monthlyPrice: 359,
-      annualPrice: 249,
-      annualBilled: 2988,
-      popular: false,
-      features: [
-        "300 monthly credits",
-        "1 estimator or rep seat",
-        "DFW building, roof age & storm filters",
-        "County roll & permit history timeline",
-        "No claim lock or territory lock",
-      ],
-      ctaText: "Start Starter Plan",
-      ctaType: "trial",
-    },
+  const plans: Array<{
+    id: string;
+    name: string;
+    badge: string;
+    description: string;
+    monthlyPrice: number | null;
+    annualPrice: number | null;
+    annualBilled: number | null;
+    popular: boolean;
+    features: string[];
+    ctaText: string;
+    ctaType: "trial" | "demo";
+  }> = [
+    // Hidden for now
+    // {
+    //   id: "starter",
+    //   name: "Starter",
+    //   badge: "Estimator & Rep",
+    //   description: "For solo estimators and commercial reps searching DFW roofs.",
+    //   monthlyPrice: 359,
+    //   annualPrice: 249,
+    //   annualBilled: 2988,
+    //   popular: false,
+    //   features: [
+    //     "300 monthly credits",
+    //     "1 estimator or rep seat",
+    //     "DFW building, roof age & storm filters",
+    //     "County roll & permit history timeline",
+    //     "No claim lock or territory lock",
+    //   ],
+    //   ctaText: "Start Starter Plan",
+    //   ctaType: "trial",
+    // },
     {
       id: "growth",
       name: "Growth",
@@ -65,6 +78,25 @@ export function PricingSection() {
         "Direct priority support",
       ],
       ctaText: "Reserve Enterprise Territory",
+      ctaType: "demo",
+    },
+    {
+      id: "enterprise-plus",
+      name: "Enterprise Plus",
+      badge: "Multi-Territory",
+      description: "Custom multi-corridor coverage and dedicated intelligence for regional & national teams.",
+      monthlyPrice: null,
+      annualPrice: null,
+      annualBilled: null,
+      popular: false,
+      features: [
+        "Custom monthly credit volume",
+        "Full Depoii AI Intelligence",
+        "Unlimited team seats",
+        "Multiple Exclusive Territory Locks",
+        "Dedicated account & territory support",
+      ],
+      ctaText: "Contact Us",
       ctaType: "demo",
     },
   ];
@@ -187,28 +219,32 @@ export function PricingSection() {
                       {plan.description}
                     </p>
 
-                    <div className="mt-6 flex items-baseline gap-2">
-                      <span className="text-[44px] sm:text-[48px] font-bold tracking-tight leading-none tabular-nums">
-                        ${price}
-                      </span>
-                      <span
-                        className={`text-[16px] font-medium ${
-                          isHighlighted ? "text-neutral-300" : "text-[#4a4845]"
-                        }`}
-                      >
-                        / month
-                      </span>
-                    </div>
+                    {price !== null && (
+                      <>
+                        <div className="mt-6 flex items-baseline gap-2">
+                          <span className="text-[44px] sm:text-[48px] font-bold tracking-tight leading-none tabular-nums">
+                            ${price}
+                          </span>
+                          <span
+                            className={`text-[16px] font-medium ${
+                              isHighlighted ? "text-neutral-300" : "text-[#4a4845]"
+                            }`}
+                          >
+                            / month
+                          </span>
+                        </div>
 
-                    <p
-                      className={`text-[14px] mt-1.5 ${
-                        isHighlighted ? "text-neutral-300" : "text-[#4a4845]"
-                      }`}
-                    >
-                      {billingCycle === "annual"
-                        ? `Billed annually ($${plan.annualBilled.toLocaleString()}/yr)`
-                        : "Billed monthly, cancel anytime"}
-                    </p>
+                        <p
+                          className={`text-[14px] mt-1.5 ${
+                            isHighlighted ? "text-neutral-300" : "text-[#4a4845]"
+                          }`}
+                        >
+                          {billingCycle === "annual" && plan.annualBilled !== null
+                            ? `Billed annually ($${plan.annualBilled.toLocaleString()}/yr)`
+                            : "Billed monthly, cancel anytime"}
+                        </p>
+                      </>
+                    )}
 
                     <div className="mt-7 space-y-3">
                       {plan.features.map((feature, idx) => (
