@@ -4,7 +4,7 @@ export const SITE_URL = "https://www.depoii.com";
 export const SITE_NAME = "Depoii";
 export const SITE_TITLE = "Depoii | DFW Commercial Roofing Territory Intelligence";
 export const SITE_DESCRIPTION =
-  "Match your commercial roofing crew to DFW buildings using roof age, square footage, storm exposure, and permit history before jobs go to RFP.";
+  "Match your commercial roofing crew to DFW buildings using complete roof lifecycle history, footprint size, storm exposure, and ownership lineage before jobs go to bid.";
 export const OG_IMAGE_PATH = "/landing/hero-roof.jpg";
 
 export interface FAQItem {
@@ -16,22 +16,22 @@ export const FAQS: FAQItem[] = [
   {
     question: "How does Depoii pick buildings that fit our crew?",
     answer:
-      "You set your sweet spot: target square footage, DFW corridors, and preferred roof systems like TPO, EPDM, modified bitumen, or coatings. Depoii filters out out-of-scope small retail and surfaces the commercial roofs matching your crew with a real lifecycle or storm timing trigger.",
+      "You set your sweet spot: target square footage, DFW corridors, and preferred roof systems like TPO, EPDM, modified bitumen, or coatings. Depoii filters out out-of-scope small retail and surfaces commercial roofs matching your crew with verified lifecycle or storm timing.",
   },
   {
-    question: "How is this different from a parcel list or permit alert service?",
+    question: "How is this different from a static property list or alert feed?",
     answer:
-      "By the time a municipal roofing permit is filed, another contractor already won the job. Raw parcel exports give you tens of thousands of addresses with zero urgency. Depoii surfaces aging or storm-exposed commercial roofs that have no active replacement underway, backed by clear county and weather records.",
+      "Static property tools only give you a snapshot—everyone sees the same address rows with zero lifecycle urgency. Depoii tracks the complete multi-decade history of every building so you spot aging or storm-exposed roofs with zero post-storm work recorded, before jobs ever hit RFP.",
   },
   {
     question: "What do we get in our 10-Roof Territory Brief?",
     answer:
-      "You tell us your company name, primary DFW corridors, and target building size. Within 24 hours, we send a walk-sheet of 10 commercial buildings in your sweet spot with square footage, estimated roof age, storm exposure, owner entity details, and source citations.",
+      "You tell us your company name, primary DFW corridors, and target building size. Within 24 hours, we send a walk-sheet of 10 commercial buildings in your sweet spot with square footage, complete roof installation timeline, storm exposure, owner entity lineage, and verified citations.",
   },
   {
     question: "How do claim locks and territory locks work?",
     answer:
-      "Starter lets solo estimators and reps search and work DFW opportunities with 300 monthly credits and no lock. Growth adds 1,000 monthly credits and a 27-day claim lock on individual properties your crew is pursuing. Enterprise includes 2,500 monthly credits, full Depoii AI Intelligence, 10 seats, direct priority support, and 1 Exclusive Territory Lock for your corridor.",
+      "Growth includes 1,000 monthly credits, 70K+ complete building histories, hail swath alerts, and a 27-day claim lock on individual properties your crew is pursuing. Enterprise includes 2,500 monthly credits, the full Competitor War Room and C-suite brief suite, 10 seats, direct priority support, and 1 Exclusive Territory Lock for your corridor.",
   },
 ];
 
@@ -289,7 +289,7 @@ export function getLandingJsonLd() {
           price: "249",
           priceCurrency: "USD",
           availability: "https://schema.org/InStock",
-          url: `${SITE_URL}/#pricing`,
+          url: `${SITE_URL}/pricing`,
         },
         {
           "@type": "Offer",
@@ -297,7 +297,7 @@ export function getLandingJsonLd() {
           price: "599",
           priceCurrency: "USD",
           availability: "https://schema.org/InStock",
-          url: `${SITE_URL}/#pricing`,
+          url: `${SITE_URL}/pricing`,
         },
         {
           "@type": "Offer",
@@ -305,7 +305,7 @@ export function getLandingJsonLd() {
           price: "1299",
           priceCurrency: "USD",
           availability: "https://schema.org/InStock",
-          url: `${SITE_URL}/#pricing`,
+          url: `${SITE_URL}/pricing`,
         },
       ],
     },

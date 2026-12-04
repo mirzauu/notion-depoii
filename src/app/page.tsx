@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
+import { ProvenanceStrip } from "@/components/ProvenanceStrip";
 import { WorkspaceDemo } from "@/components/WorkspaceDemo";
 import { AIEngineSection } from "@/components/AIEngineSection";
 import { LeadPipelineFinder } from "@/components/LeadPipelineFinder";
-import { PricingSection } from "@/components/PricingSection";
+import { ClosingCTA } from "@/components/ClosingCTA";
 import { Footer } from "@/components/Footer";
 import { VisitorTracker } from "@/components/VisitorTracker";
 import { GoogleOneTap } from "@/components/GoogleOneTap";
@@ -26,7 +27,7 @@ export default function Home() {
   const jsonLd = getLandingJsonLd();
 
   return (
-    <main className="min-h-[100svh] bg-white">
+    <main id="main-content" className="min-h-[100svh] bg-white">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -35,10 +36,11 @@ export default function Home() {
       <VisitorTracker />
       <Navbar />
       <Hero />
+      <ProvenanceStrip />
       <WorkspaceDemo />
       <AIEngineSection />
       <LeadPipelineFinder />
-      <PricingSection />
+      <ClosingCTA />
       <Footer />
     </main>
   );

@@ -7,27 +7,28 @@ import { ChevronDown, Menu, X } from "lucide-react";
 import { DepoiiMark } from "./DepoiiLogo";
 import { DemoModal } from "./DemoModal";
 import { TrialDemoModal } from "./TrialDemoModal";
+import { PRODUCT_NAV_ITEMS } from "@/lib/products-data";
 
-const SOLUTIONS_LINKS = [
+const USE_CASES_LINKS = [
   {
     href: "/dfw-commercial-roofing-leads",
-    label: "DFW Commercial Roofing Leads",
-    detail: "Filter 70,000+ buildings by size & roof age",
+    label: "Aged-Roof Pipeline",
+    detail: "Filter 70,000+ building histories by size & roof age",
   },
   {
     href: "/hail-swath-roof-intelligence",
-    label: "Hail Swath Roof Intelligence",
-    detail: "NWS storm tracks paired with unpermitted roofs",
+    label: "Post-Storm Dispatch",
+    detail: "NWS storm tracks matched to untouched roofs",
   },
   {
     href: "/commercial-property-owner-lookup",
-    label: "Commercial Property Owner Lookup",
-    detail: "Trace DCAD/TAD LLCs to operating entities",
+    label: "Owner Entity Lineage",
+    detail: "Trace holding LLCs to current operating owners",
   },
   {
     href: "/permit-history-commercial-roofs",
-    label: "Permit History for Commercial Roofs",
-    detail: "20-year install timelines across Dallas & Irving",
+    label: "20-Year Roof History",
+    detail: "Full install & replacement timelines across DFW",
   },
 ];
 
@@ -35,7 +36,7 @@ const RESEARCH_LINKS = [
   {
     href: "/research/dfw-commercial-roof-storm-exposure-study",
     label: "DFW Storm Exposure Study",
-    detail: "100 verified DCAD assets ($437.25M modeled scope)",
+    detail: "100 verified commercial assets ($437.25M modeled scope)",
   },
   {
     href: "/case-studies/dfw-commercial-roofing-territory-brief",
@@ -56,7 +57,7 @@ export function Navbar() {
   const [demoModalOpen, setDemoModalOpen] = useState(false);
   const [trialModalOpen, setTrialModalOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [openDropdown, setOpenDropdown] = useState<"solutions" | "research" | null>(null);
+  const [openDropdown, setOpenDropdown] = useState<"product" | "use-cases" | "research" | null>(null);
   const navContainerRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -125,6 +126,12 @@ export function Navbar() {
 
   return (
     <>
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[120] focus:px-4 focus:py-2 focus:rounded-full focus:bg-[#111110] focus:text-white focus:text-[13.5px] focus:font-semibold focus:shadow-lg"
+      >
+        Skip to content
+      </a>
       <header className="sticky top-0 z-50 w-full pointer-events-none px-5 sm:px-8">
         <div
           ref={navContainerRef}
@@ -147,49 +154,40 @@ export function Navbar() {
               </span>
             </Link>
 
-            <nav className="hidden lg:flex items-center gap-1 whitespace-nowrap" aria-label="Primary navigation">
-              <Link
-                href="/#platform"
-                prefetch={false}
-                onClick={() => setOpenDropdown(null)}
-                className="px-3 py-1.5 text-[14px] font-medium text-[#4a4845] hover:text-[#111110] rounded-full hover:bg-[#f5f5f4] transition-colors duration-150"
-              >
-                Target Matcher
-              </Link>
-
-              {/* Solutions Dropdown — always rendered in DOM for SSR crawlability */}
+            <nav className="hidden md:flex items-center gap-0.5 lg:gap-1 whitespace-nowrap" aria-label="Primary navigation">
+              {/* Product Dropdown (5 Core Modules) */}
               <div className="relative">
                 <button
                   type="button"
-                  aria-expanded={openDropdown === "solutions"}
-                  aria-controls="nav-solutions-menu"
+                  aria-expanded={openDropdown === "product"}
+                  aria-controls="nav-product-menu"
                   onClick={() =>
-                    setOpenDropdown(openDropdown === "solutions" ? null : "solutions")
+                    setOpenDropdown(openDropdown === "product" ? null : "product")
                   }
                   className={`inline-flex items-center gap-1 px-3 py-1.5 text-[14px] font-medium rounded-full transition-colors duration-150 cursor-pointer ${
-                    openDropdown === "solutions" ||
-                    SOLUTIONS_LINKS.some((item) => pathname === item.href)
+                    openDropdown === "product" ||
+                    PRODUCT_NAV_ITEMS.some((item) => pathname === item.href)
                       ? "text-[#111110] bg-[#f5f5f4]"
                       : "text-[#4a4845] hover:text-[#111110] hover:bg-[#f5f5f4]"
                   }`}
                 >
-                  <span>Solutions</span>
+                  <span>Product</span>
                   <ChevronDown
                     className={`w-3.5 h-3.5 transition-transform duration-150 ${
-                      openDropdown === "solutions" ? "rotate-180" : ""
+                      openDropdown === "product" ? "rotate-180" : ""
                     }`}
                   />
                 </button>
 
                 <div
-                  id="nav-solutions-menu"
+                  id="nav-product-menu"
                   className={
-                    openDropdown === "solutions"
-                      ? "block absolute left-0 top-full mt-2 w-[320px] rounded-2xl bg-white shadow-[0_18px_48px_rgba(0,0,0,0.12)] border border-neutral-200 p-2 z-50 whitespace-normal"
+                    openDropdown === "product"
+                      ? "block absolute left-0 top-full mt-2 w-[340px] rounded-2xl bg-white shadow-[0_18px_48px_rgba(0,0,0,0.12)] border border-neutral-200 p-2 z-50 whitespace-normal"
                       : "hidden"
                   }
                 >
-                  {SOLUTIONS_LINKS.map((item) => (
+                  {PRODUCT_NAV_ITEMS.map((item) => (
                     <Link
                       key={item.href}
                       href={item.href}
@@ -211,7 +209,61 @@ export function Navbar() {
                 </div>
               </div>
 
-              {/* Research Dropdown — always rendered in DOM for SSR crawlability */}
+              {/* Use Cases Dropdown */}
+              <div className="relative">
+                <button
+                  type="button"
+                  aria-expanded={openDropdown === "use-cases"}
+                  aria-controls="nav-use-cases-menu"
+                  onClick={() =>
+                    setOpenDropdown(openDropdown === "use-cases" ? null : "use-cases")
+                  }
+                  className={`inline-flex items-center gap-1 px-3 py-1.5 text-[14px] font-medium rounded-full transition-colors duration-150 cursor-pointer ${
+                    openDropdown === "use-cases" ||
+                    USE_CASES_LINKS.some((item) => pathname === item.href)
+                      ? "text-[#111110] bg-[#f5f5f4]"
+                      : "text-[#4a4845] hover:text-[#111110] hover:bg-[#f5f5f4]"
+                  }`}
+                >
+                  <span>Use Cases</span>
+                  <ChevronDown
+                    className={`w-3.5 h-3.5 transition-transform duration-150 ${
+                      openDropdown === "use-cases" ? "rotate-180" : ""
+                    }`}
+                  />
+                </button>
+
+                <div
+                  id="nav-use-cases-menu"
+                  className={
+                    openDropdown === "use-cases"
+                      ? "block absolute left-0 top-full mt-2 w-[320px] rounded-2xl bg-white shadow-[0_18px_48px_rgba(0,0,0,0.12)] border border-neutral-200 p-2 z-50 whitespace-normal"
+                      : "hidden"
+                  }
+                >
+                  {USE_CASES_LINKS.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={() => setOpenDropdown(null)}
+                      className={`block rounded-xl px-3.5 py-2.5 transition-colors ${
+                        pathname === item.href
+                          ? "bg-[#f5f5f4] text-[#111110]"
+                          : "hover:bg-[#f5f5f4] text-[#111110]"
+                      }`}
+                    >
+                      <span className="block text-[14px] font-semibold text-[#111110]">
+                        {item.label}
+                      </span>
+                      <span className="block text-[13px] text-[#4a4845] mt-0.5">
+                        {item.detail}
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+
+              {/* Research Dropdown */}
               <div className="relative">
                 <button
                   type="button"
@@ -266,18 +318,14 @@ export function Navbar() {
               </div>
 
               <Link
-                href="/#pipeline-finder"
+                href="/pricing"
                 prefetch={false}
                 onClick={() => setOpenDropdown(null)}
-                className="px-3 py-1.5 text-[14px] font-medium text-[#4a4845] hover:text-[#111110] rounded-full hover:bg-[#f5f5f4] transition-colors duration-150"
-              >
-                DFW Roofs
-              </Link>
-              <Link
-                href="/#pricing"
-                prefetch={false}
-                onClick={() => setOpenDropdown(null)}
-                className="px-3 py-1.5 text-[14px] font-medium text-[#4a4845] hover:text-[#111110] rounded-full hover:bg-[#f5f5f4] transition-colors duration-150"
+                className={`px-3 py-1.5 text-[14px] font-medium rounded-full transition-colors duration-150 ${
+                  pathname === "/pricing"
+                    ? "text-[#111110] bg-[#f5f5f4]"
+                    : "text-[#4a4845] hover:text-[#111110] hover:bg-[#f5f5f4]"
+                }`}
               >
                 Pricing
               </Link>
@@ -288,7 +336,7 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => dispatchModalEvent("open-demo", "navbar_desktop")}
-              className="px-4 py-2 text-[14px] font-medium text-[#111110] bg-[#f5f5f4] hover:bg-[#e7e5e4] rounded-full transition-colors duration-150 cursor-pointer"
+              className="hidden lg:inline-flex px-4 py-2 text-[14px] font-medium text-[#111110] bg-[#f5f5f4] hover:bg-[#e7e5e4] rounded-full transition-colors duration-150 cursor-pointer"
             >
               Book walkthrough
             </button>
@@ -319,32 +367,19 @@ export function Navbar() {
           <div className="lg:hidden pointer-events-auto max-w-[1240px] mx-auto mt-2 bg-white rounded-2xl shadow-xl px-5 py-4 space-y-4 max-h-[80vh] overflow-y-auto">
             <div>
               <p className="text-[13px] font-semibold text-[#4a4845] mb-1">Product</p>
+              {PRODUCT_NAV_ITEMS.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  prefetch={false}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="block text-[15px] font-medium text-[#111110] py-1.5"
+                >
+                  {item.label}
+                </Link>
+              ))}
               <Link
-                href="/#platform"
-                prefetch={false}
-                onClick={() => setMobileMenuOpen(false)}
-                className="block text-[15px] font-medium text-[#111110] py-1.5"
-              >
-                Target Matcher
-              </Link>
-              <Link
-                href="/#ai-engine"
-                prefetch={false}
-                onClick={() => setMobileMenuOpen(false)}
-                className="block text-[15px] font-medium text-[#111110] py-1.5"
-              >
-                How It Picks
-              </Link>
-              <Link
-                href="/#pipeline-finder"
-                prefetch={false}
-                onClick={() => setMobileMenuOpen(false)}
-                className="block text-[15px] font-medium text-[#111110] py-1.5"
-              >
-                DFW Roofs
-              </Link>
-              <Link
-                href="/#pricing"
+                href="/pricing"
                 prefetch={false}
                 onClick={() => setMobileMenuOpen(false)}
                 className="block text-[15px] font-medium text-[#111110] py-1.5"
@@ -354,8 +389,8 @@ export function Navbar() {
             </div>
 
             <div>
-              <p className="text-[13px] font-semibold text-[#4a4845] mb-1">Solutions</p>
-              {SOLUTIONS_LINKS.map((item) => (
+              <p className="text-[13px] font-semibold text-[#4a4845] mb-1">Use Cases</p>
+              {USE_CASES_LINKS.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}

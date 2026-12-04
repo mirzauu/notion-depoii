@@ -2,7 +2,8 @@
 
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
-import { Tag, Crosshair, Eye, Target } from "lucide-react";
+import { ArrowRight, Tag, Crosshair, Eye, Target } from "lucide-react";
+import { useReducedMotion } from "framer-motion";
 
 const rotatingBadges = [
   {
@@ -33,15 +34,18 @@ const rotatingBadges = [
 
 export function Hero() {
   const [badgeIndex, setBadgeIndex] = useState(0);
+  const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
+    if (prefersReducedMotion) return;
     const timer = setInterval(() => {
       setBadgeIndex((prev) => (prev + 1) % rotatingBadges.length);
-    }, 1500);
+    }, 2400);
     return () => clearInterval(timer);
-  }, []);
+  }, [prefersReducedMotion]);
 
-  const currentBadge = rotatingBadges[badgeIndex];
+  const activeBadgeIndex = prefersReducedMotion ? 0 : badgeIndex;
+  const currentBadge = rotatingBadges[activeBadgeIndex];
   const BadgeIcon = currentBadge.icon;
 
   return (
@@ -60,8 +64,8 @@ export function Hero() {
         />
       </div>
 
-      {/* Flat Atmospheric Light Scrim for guaranteed text contrast */}
-      <div className="pointer-events-none absolute inset-0 z-0 bg-white/75" />
+      {/* Atmospheric Light Scrim for guaranteed text contrast */}
+      <div className="pointer-events-none absolute inset-0 z-0 bg-gradient-to-b from-white/85 via-white/82 to-white/88" />
 
       <div className="relative z-10 w-full max-w-[1240px] mx-auto px-5 sm:px-8 text-center flex flex-col items-center">
         <h1 className="text-[34px] sm:text-[52px] lg:text-[64px] font-bold text-[#111110] tracking-[-0.035em] leading-[1.08] max-w-[900px] mx-auto">
@@ -76,7 +80,7 @@ export function Hero() {
           </span>{" "}
           the{" "}
           <span className="relative inline-block text-[#111110]">
-            right
+            next
             <svg
               className="absolute -bottom-1.5 sm:-bottom-2.5 left-0 w-full h-3 sm:h-3.5 text-[#FF9C6D] pointer-events-none overflow-visible"
               viewBox="0 0 160 16"
@@ -94,7 +98,7 @@ export function Hero() {
             </svg>
           </span>{" "}
           <br />
-          commercial roofs.
+          commercial roof.
         </h1>
 
         <p className="mt-7 text-[16px] sm:text-[18px] text-[#262523] max-w-[660px] mx-auto font-normal leading-[1.55]">
@@ -112,7 +116,10 @@ export function Hero() {
             className="w-full sm:w-auto h-12 px-8 rounded-full text-white font-semibold text-[16px] bg-[#111110] hover:bg-[#2b2a28] transition-[transform,background-color] duration-150 active:scale-[0.98] flex items-center justify-center gap-2 group cursor-pointer"
           >
             <span>Get My 10-Roof Territory Brief</span>
-            <span className="transition-transform duration-150 group-hover:translate-x-1">→</span>
+            <ArrowRight
+              className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5 shrink-0"
+              aria-hidden="true"
+            />
           </button>
 
           <p className="text-[14px] text-[#3f3e3b] font-medium">

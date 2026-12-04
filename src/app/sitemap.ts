@@ -1,8 +1,16 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/seo";
+import { DEPOII_PRODUCTS } from "@/lib/products-data";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
+
+  const productUrls: MetadataRoute.Sitemap = DEPOII_PRODUCTS.map((p) => ({
+    url: `${SITE_URL}${p.href}`,
+    lastModified,
+    changeFrequency: "weekly",
+    priority: 0.9,
+  }));
 
   return [
     {
@@ -10,6 +18,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified,
       changeFrequency: "weekly",
       priority: 1,
+    },
+    ...productUrls,
+    {
+      url: `${SITE_URL}/pricing`,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.9,
     },
     {
       url: `${SITE_URL}/dfw-commercial-roofing-leads`,

@@ -1,11 +1,12 @@
 "use client";
 
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useCallback, useRef } from "react";
 import Link from "next/link";
 import { X, CheckCircle2, ArrowRight } from "lucide-react";
 import { DepoiiMark } from "./DepoiiLogo";
 import { getOrCreateVisitorId, logVisitorEvent } from "./VisitorTracker";
 import { trackGenerateLead } from "@/lib/analytics";
+import { useDialogAccessibility } from "@/lib/useDialogAccessibility";
 
 interface DemoModalProps {
   isOpen: boolean;
@@ -13,6 +14,7 @@ interface DemoModalProps {
 }
 
 export function DemoModal({ isOpen, onClose }: DemoModalProps) {
+  const dialogRef = useRef<HTMLDivElement | null>(null);
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [company, setCompany] = useState("");
@@ -33,26 +35,7 @@ export function DemoModal({ isOpen, onClose }: DemoModalProps) {
     onClose();
   }, [onClose]);
 
-  useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [isOpen]);
-
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && isOpen) {
-        handleClose();
-      }
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isOpen, handleClose]);
+  useDialogAccessibility(isOpen, handleClose, dialogRef);
 
   if (!isOpen) return null;
 
@@ -113,10 +96,12 @@ export function DemoModal({ isOpen, onClose }: DemoModalProps) {
 
   return (
     <div
+      ref={dialogRef}
+      tabIndex={-1}
       role="dialog"
       aria-modal="true"
       aria-labelledby="demo-modal-title"
-      className="fixed inset-0 z-50 overflow-y-auto bg-[#f5f5f4]"
+      className="fixed inset-0 z-50 overflow-y-auto bg-[#f5f5f4] focus:outline-none"
     >
       <button
         onClick={handleClose}
@@ -190,7 +175,7 @@ export function DemoModal({ isOpen, onClose }: DemoModalProps) {
                     value={firstName}
                     onChange={(e) => setFirstName(e.target.value)}
                     placeholder="Steve"
-                    className="w-full px-4 py-3 rounded-xl bg-[#f5f4f1] focus:bg-white border border-neutral-300 focus:border-[#111110] focus:outline-none text-[15px] text-[#111110]"
+                    className="w-full px-4 py-3 rounded-xl bg-[#f5f4f1] focus:bg-white border border-neutral-300 focus:border-[#111110] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111110]/25 text-[15px] text-[#111110]"
                   />
                 </div>
 
@@ -205,7 +190,7 @@ export function DemoModal({ isOpen, onClose }: DemoModalProps) {
                     value={lastName}
                     onChange={(e) => setLastName(e.target.value)}
                     placeholder="Miller"
-                    className="w-full px-4 py-3 rounded-xl bg-[#f5f4f1] focus:bg-white border border-neutral-300 focus:border-[#111110] focus:outline-none text-[15px] text-[#111110]"
+                    className="w-full px-4 py-3 rounded-xl bg-[#f5f4f1] focus:bg-white border border-neutral-300 focus:border-[#111110] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111110]/25 text-[15px] text-[#111110]"
                   />
                 </div>
               </div>
@@ -221,7 +206,7 @@ export function DemoModal({ isOpen, onClose }: DemoModalProps) {
                     value={company}
                     onChange={(e) => setCompany(e.target.value)}
                     placeholder="DFW Commercial Roofing"
-                    className="w-full px-4 py-3 rounded-xl bg-[#f5f4f1] focus:bg-white border border-neutral-300 focus:border-[#111110] focus:outline-none text-[15px] text-[#111110]"
+                    className="w-full px-4 py-3 rounded-xl bg-[#f5f4f1] focus:bg-white border border-neutral-300 focus:border-[#111110] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111110]/25 text-[15px] text-[#111110]"
                   />
                 </div>
 
@@ -235,7 +220,7 @@ export function DemoModal({ isOpen, onClose }: DemoModalProps) {
                     value={territory}
                     onChange={(e) => setTerritory(e.target.value)}
                     placeholder="North Dallas, Fort Worth, Irving"
-                    className="w-full px-4 py-3 rounded-xl bg-[#f5f4f1] focus:bg-white border border-neutral-300 focus:border-[#111110] focus:outline-none text-[15px] text-[#111110]"
+                    className="w-full px-4 py-3 rounded-xl bg-[#f5f4f1] focus:bg-white border border-neutral-300 focus:border-[#111110] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111110]/25 text-[15px] text-[#111110]"
                   />
                 </div>
               </div>
@@ -251,7 +236,7 @@ export function DemoModal({ isOpen, onClose }: DemoModalProps) {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="estimating@company.com"
-                  className="w-full px-4 py-3 rounded-xl bg-[#f5f4f1] focus:bg-white border border-neutral-300 focus:border-[#111110] focus:outline-none text-[15px] text-[#111110]"
+                  className="w-full px-4 py-3 rounded-xl bg-[#f5f4f1] focus:bg-white border border-neutral-300 focus:border-[#111110] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111110]/25 text-[15px] text-[#111110]"
                 />
               </div>
 

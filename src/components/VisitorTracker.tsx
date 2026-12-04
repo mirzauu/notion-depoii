@@ -50,9 +50,7 @@ function subscribeNoop(): () => void {
 
 function getHudVisibleSnapshot(): boolean {
   if (typeof window === "undefined") return false;
-  const isDev = process.env.NODE_ENV !== "production";
-  const hasRadarParam = window.location.search.includes("radar=1");
-  return isDev || hasRadarParam;
+  return window.location.search.includes("radar=1");
 }
 
 function formatOffset(seconds: number): string {
@@ -442,7 +440,7 @@ export function VisitorTracker() {
               onClick={() => setHudOpen(true)}
               className="flex items-center gap-2 px-3.5 py-2 rounded-full bg-neutral-900/90 hover:bg-neutral-950 text-white text-[12px] font-medium shadow-2xl backdrop-blur-md border border-white/20 transition-all hover:scale-105 cursor-pointer"
             >
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping motion-reduce:animate-none" />
               <span>Radar: {hudActions.length} Actions</span>
             </button>
           ) : (
@@ -456,7 +454,9 @@ export function VisitorTracker() {
                   </span>
                 </div>
                 <button
+                  type="button"
                   onClick={() => setHudOpen(false)}
+                  aria-label="Close live radar panel"
                   className="text-neutral-400 hover:text-white text-xs px-2 py-0.5 rounded hover:bg-neutral-800 transition"
                 >
                   ✕

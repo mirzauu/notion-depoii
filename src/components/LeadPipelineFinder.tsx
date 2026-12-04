@@ -1,109 +1,51 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
-import { Building2, Calendar, MapPin, ArrowRight } from "lucide-react";
-import { Reveal } from "./Reveal";
+import {
+  ArrowUpRight,
+  CloudHail,
+  FileText,
+  ShieldAlert,
+  X,
+  Check,
+} from "lucide-react";
 
-interface PipelineLead {
-  id: string;
-  name: string;
-  address: string;
-  sqft: string;
-  ageTag: string;
-  substrate: string;
-  triggerTag: string;
-  triggerTone: string;
-  condition: string;
-  ownerGroup: string;
-  estScope: string;
-  image: string;
-}
-
-const ALL_PIPELINE_LEADS: PipelineLead[] = [
+const MORNING_BRIEFS = [
   {
-    id: "valwood",
-    name: "Valwood Industrial Distribution",
-    address: "1685 Valwood Pkwy, Carrollton, TX",
-    sqft: "68,400 sq ft",
-    ageTag: "20 yrs (2004)",
-    substrate: "Single-Ply TPO",
-    triggerTag: "20-Yr Lifecycle Window",
-    triggerTone: "bg-[#ffdec4] text-[#9a3412]",
-    condition: "20-year commercial warehouse roof with zero replacement filings recorded in municipal history.",
-    ownerGroup: "Texas Gateway Logistics",
-    estScope: "$957k est. scope",
-    image: "/assets/aerials/dcad-2501.jpg",
+    id: "storm-hit-list",
+    label: "Same-Day Storm Alert",
+    icon: CloudHail,
+    title: "Post-Storm Hit List",
+    headline: '18 untouched roofs (45k+ sq ft) inside last night’s 2.0" Irving hail swath.',
+    rows: [
+      { label: "14201 Inwood Rd · 84k sq ft", value: "0 Work Since" },
+      { label: "8600 S Central Expy · 48.2k sq ft", value: "0 Work Since" },
+      { label: "2200 E Airport Fwy · 32.5k sq ft", value: "0 Work Since" },
+    ],
   },
   {
-    id: "riverside",
-    name: "Riverside Packaging Park",
-    address: "3201 Riverside Dr, Irving, TX",
-    sqft: "124,500 sq ft",
-    ageTag: "18 yrs (2006)",
-    substrate: "Single-Ply TPO",
-    triggerTag: "Hail Track + Unreplaced",
-    triggerTone: "bg-[#fee2e2] text-[#991b1b]",
-    condition: "Large industrial footprint along Irving corridor inside recent severe storm swath with no active reroof.",
-    ownerGroup: "Riverside Industrial Holdings",
-    estScope: "$1.74M est. scope",
-    image: "/assets/aerials/dcad-12221.jpg",
+    id: "campus-defense",
+    label: "Account Defense Ping",
+    icon: ShieldAlert,
+    title: "Rival & Campus Defense",
+    headline: "Apex Commercial started roof work 0.3 mi from your 2021 Northgate job.",
+    rows: [
+      { label: "Adjacent Job Logged", value: "1400 Belt Line" },
+      { label: "Same-Owner Sister Roofs", value: "3 Untouched" },
+      { label: "Nearest Roof Age", value: "19-Yr TPO" },
+    ],
   },
   {
-    id: "pioneer",
-    name: "Pioneer Chemical Terminal",
-    address: "6700 Chemical Ln, Denton, TX",
-    sqft: "142,000 sq ft",
-    ageTag: "19 yrs (2005)",
-    substrate: "Modified Bitumen",
-    triggerTag: "19-Yr Cap Sheet",
-    triggerTone: "bg-[#ffdec4] text-[#9a3412]",
-    condition: "Heavy manufacturing roof approaching 20-year mark, suited for tear-off or fluid-applied restoration.",
-    ownerGroup: "Pioneer Operations Group",
-    estScope: "$1.98M est. scope",
-    image: "/assets/aerials/dcad-16850.jpg",
-  },
-  {
-    id: "central-expy",
-    name: "Central Expy Logistics Hub",
-    address: "8600 S Central Expy, Dallas, TX",
-    sqft: "48,200 sq ft",
-    ageTag: "19 yrs (2005)",
-    substrate: "Single-Ply TPO",
-    triggerTag: '1.75" Hail Nearby',
-    triggerTone: "bg-[#fee2e2] text-[#991b1b]",
-    condition: "2005 TPO roof inside NWS severe hail path with no subsequent commercial roofing permit logged.",
-    ownerGroup: "Inwood Logistics Partners",
-    estScope: "$674k est. scope",
-    image: "/assets/aerials/dcad-4100.jpg",
-  },
-  {
-    id: "stemmons",
-    name: "Stemmons Distribution Center",
-    address: "11411 Stemmons Fwy, Dallas, TX",
-    sqft: "84,300 sq ft",
-    ageTag: "21 yrs (2003)",
-    substrate: "Modified Bitumen",
-    triggerTag: "21-Yr Industrial Roof",
-    triggerTone: "bg-[#ffdec4] text-[#9a3412]",
-    condition: "Aged modified bitumen assembly along Stemmons Freeway corridor with verified storm exposure.",
-    ownerGroup: "Stemmons Trade Properties",
-    estScope: "$1.18M est. scope",
-    image: "/assets/aerials/dcad-outside.jpg",
-  },
-  {
-    id: "regal-row",
-    name: "Regal Row Wholesale Center",
-    address: "2400 Regal Row, Dallas, TX",
-    sqft: "112,000 sq ft",
-    ageTag: "17 yrs (2007)",
-    substrate: "Ballasted EPDM",
-    triggerTag: "Coating / Re-Roof Fit",
-    triggerTone: "bg-[#dcfce7] text-[#14532d]",
-    condition: "17-year commercial logistics roof suited for membrane restoration or full system replacement.",
-    ownerGroup: "Regal Wholesale Trust",
-    estScope: "$1.56M est. scope",
-    image: "/assets/aerials/hero-roof.jpg",
+    id: "walk-sheet",
+    label: "Pre-Call Field Packet",
+    icon: FileText,
+    title: "1-Page Estimator Walk-Sheet",
+    headline: "Aerial roof zones, 20-yr roof timeline, and verified owner path before you pull in.",
+    rows: [
+      { label: "Ownership Lineage", value: "Inwood Partners" },
+      { label: "Decision-Maker", value: "VP Asset Mgmt" },
+      { label: "Benchmark Scope", value: "$674,800 Est." },
+    ],
   },
 ];
 
@@ -115,125 +57,169 @@ export function LeadPipelineFinder() {
   };
 
   return (
-    <section className="py-20 sm:py-28 bg-white text-[#111110] overflow-hidden" id="pipeline-finder">
-      <div className="max-w-[1240px] mx-auto px-5 sm:px-8 mb-10 sm:mb-12">
-        <Reveal>
-          <div className="max-w-[760px] text-left">
-            <h2 className="text-[30px] sm:text-[42px] lg:text-[48px] font-bold text-[#111110] tracking-[-0.03em] leading-[1.12]">
-              Sample DFW targets surfaced by Depoii.
-            </h2>
-            <p className="mt-4 text-[16px] sm:text-[18px] text-[#4a4845] leading-[1.55]">
-              Every property below pairs verified county square footage with roof age, weather proximity, and municipal work history so your estimators know why it matters before picking up the phone.
+    <section
+      className="py-20 sm:py-28 bg-[#f4f3ef] border-t border-black/[0.06] text-[#111110] scroll-mt-16 sm:scroll-mt-20"
+      id="pipeline-finder"
+    >
+      <div className="max-w-[1240px] mx-auto px-5 sm:px-8">
+        {/* Part A: Cold Pitch vs. History-Backed Proof Contrast */}
+        <div className="max-w-[740px] text-left mb-10 sm:mb-12">
+          <h2 className="text-[32px] sm:text-[42px] lg:text-[48px] font-bold text-[#111110] tracking-[-0.03em] leading-[1.1] text-balance">
+            Cold guessing vs. walking in with the building’s history.
+          </h2>
+          <p className="mt-4 max-w-[64ch] text-[16px] sm:text-[18px] text-[#4a4845] leading-[1.55] text-pretty">
+            Asset managers ignore generic inspection blasts. Depoii turns decades of verified roof cycles, NWS radar history, and ownership lineage into an opening angle only an insider would know.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch mb-16 sm:mb-20">
+          {/* Left: The Cold Pitch (Quiet Flat Putty Surface) */}
+          <div className="lg:col-span-5 rounded-2xl bg-[#eae8e3] p-6 sm:p-8 flex flex-col justify-between">
+            <div>
+              <div className="flex items-center justify-between gap-3 pb-4 border-b border-black/[0.08]">
+                <span className="text-[14px] font-bold text-[#4a4845]">
+                  Without Depoii
+                </span>
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/80 text-[#4a4845] text-[12px] font-semibold">
+                  <X className="w-3 h-3" />
+                  Static Snapshot
+                </span>
+              </div>
+
+              <div className="mt-5 text-[14px] text-[#4a4845] leading-relaxed bg-white/75 rounded-xl p-5">
+                <div className="text-[12px] font-medium text-[#615d59] mb-2">
+                  To: info@trinityinwoodllc.com
+                </div>
+                <p className="italic">
+                  “Hi there, we’re a commercial roofing contractor in Dallas and wanted to see if your building needs a free roof inspection or quote this quarter. Let me know who handles facilities.”
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-6 pt-4 border-t border-black/[0.08] text-[13px] text-[#4a4845]">
+              Built from a generic snapshot list with unknown roof history and a shell holding company. Sent to someone who cannot approve a $675k scope.
+            </div>
+          </div>
+
+          {/* Right: The Depoii Proof Pitch (Crisp Elevated White Document) */}
+          <div
+            data-ui
+            className="lg:col-span-7 rounded-2xl bg-white p-6 sm:p-8 flex flex-col justify-between shadow-[0_18px_48px_rgba(17,17,16,0.06)]"
+          >
+            <div>
+              <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-black/[0.07]">
+                <div className="flex items-center gap-2.5">
+                  <span className="text-[14px] font-bold text-[#111110]">
+                    With Depoii
+                  </span>
+                  <span className="text-[13px] text-[#615d59]">
+                    8600 S Central Expy
+                  </span>
+                </div>
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#dcfce7] text-[#14532d] text-[12px] font-bold">
+                  <Check className="w-3 h-3" />
+                  History-Backed Brief
+                </span>
+              </div>
+
+              <div className="mt-4 flex flex-wrap gap-2 text-[12px]">
+                <span className="px-2.5 py-1 rounded-md bg-[#f4f3ef] font-semibold text-[#111110]">
+                  Built 1956 · 48,200 sq ft Steel Deck
+                </span>
+                <span className="px-2.5 py-1 rounded-md bg-[#f4f3ef] font-semibold text-[#111110]">
+                  2005 45-mil TPO Re-Roof (Year 19)
+                </span>
+                <span className="px-2.5 py-1 rounded-md bg-[#fbf0e9] font-semibold text-[#9a3412]">
+                  NWS 1.75&quot; Hail · Untouched Since
+                </span>
+              </div>
+
+              <div className="mt-5 text-[14px] text-[#262523] leading-relaxed space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-black/[0.06] text-[12.5px]">
+                  <span>
+                    <span className="text-[#615d59]">To: </span>
+                    <strong className="text-[#111110]">
+                      VP of Asset Management · Inwood Logistics Partners
+                    </strong>
+                  </span>
+                  <span className="text-[#615d59] font-medium">Direct cell &amp; email</span>
+                </div>
+                <p>
+                  “8600 S Central Expy sits inside the May 28 1.75&quot; NWS hail swath, and building lifecycle history shows the 48,200 sq ft TPO assembly hasn’t been replaced since the 2005 tear-off (#05-88219).”
+                </p>
+                <p>
+                  “At year 19 on the original 1956 steel deck, we already mapped the roof zones and drainage scuppers—happy to share the moisture-scan brief with your site engineer Thursday.”
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-6 pt-4 border-t border-black/[0.07] flex flex-wrap items-center justify-between gap-3">
+              <span className="text-[13px] font-medium text-[#4a4845]">
+                Grounded in the building’s verified structural, roof, and storm history.
+              </span>
+              <button
+                type="button"
+                onClick={openBriefModal}
+                className="text-[13.5px] font-bold text-[#111110] hover:text-[#c2410c] inline-flex items-center gap-1 cursor-pointer transition-colors"
+              >
+                <span>See this for your corridor</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Part B: 3 Unboxed Editorial Deliverables */}
+        <div className="pt-14 border-t border-black/[0.08]">
+          <div className="max-w-[64ch] text-left mb-10">
+            <h3 className="text-[26px] sm:text-[34px] font-bold text-[#111110] tracking-[-0.025em] leading-[1.15] text-balance">
+              Delivered before your estimators turn the key.
+            </h3>
+            <p className="mt-3 text-[16px] text-[#4a4845] leading-[1.55] text-pretty">
+              Your team shouldn’t spend mornings inside spreadsheets. Depoii pushes storm hit lists, rival campus pings, and full history walk-sheets straight to your estimating desk.
             </p>
           </div>
-        </Reveal>
-      </div>
 
-      {/* Auto-scrolling Property Showcase Marquee */}
-      <div className="max-w-[1240px] mx-auto px-5 sm:px-8">
-        <div className="relative w-full overflow-hidden rounded-2xl py-2">
-          <div className="flex w-max gap-6 animate-marquee-reverse hover:[animation-play-state:paused]">
-            {[...ALL_PIPELINE_LEADS, ...ALL_PIPELINE_LEADS].map((lead, index) => {
-              const isDuplicate = index >= ALL_PIPELINE_LEADS.length;
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+            {MORNING_BRIEFS.map((item) => {
+              const Icon = item.icon;
               return (
-                <div
-                  key={`${lead.id}-${index}`}
-                  aria-hidden={isDuplicate || undefined}
-                  className="w-[330px] sm:w-[390px] shrink-0 bg-[#f5f5f4] rounded-2xl overflow-hidden flex flex-col justify-between transition-transform duration-200 hover:-translate-y-1"
-                >
-                  <div>
-                    <div className="relative aspect-[16/9] w-full overflow-hidden bg-neutral-200">
-                      <Image
-                        src={lead.image}
-                        alt={lead.name}
-                        fill
-                        sizes="(max-width: 640px) 330px, 390px"
-                        className="object-cover"
-                      />
+                <div key={item.id} className="text-left flex flex-col">
+                  <div className="flex items-center gap-2 text-[12.5px] font-semibold text-[#9a3412]">
+                    <Icon className="w-4 h-4 shrink-0" />
+                    <span>{item.label}</span>
+                  </div>
 
-                      <div className="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-[#111110]/85 text-white text-[13px] font-medium flex items-center gap-1.5">
-                        <Calendar className="w-3.5 h-3.5 text-neutral-300" />
-                        <span>{lead.ageTag}</span>
-                      </div>
+                  <h4 className="mt-2.5 text-[19px] font-bold text-[#111110] tracking-tight">
+                    {item.title}
+                  </h4>
+                  <p className="mt-1.5 text-[14.5px] text-[#4a4845] leading-[1.5]">
+                    {item.headline}
+                  </p>
 
-                      <div className="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-[#111110]/85 text-white text-[13px] font-medium">
-                        {lead.sqft}
-                      </div>
-                    </div>
-
-                    <div className="p-5 sm:p-6 flex flex-col gap-3.5">
-                      <div className="flex items-start justify-between gap-2.5">
-                        <div className="min-w-0">
-                          {isDuplicate ? (
-                            <p className="font-bold text-[18px] text-[#111110] leading-snug">
-                              {lead.name}
-                            </p>
-                          ) : (
-                            <h3 className="font-bold text-[18px] text-[#111110] leading-snug">
-                              {lead.name}
-                            </h3>
-                          )}
-                          <div className="flex items-center gap-1.5 text-[14px] text-[#4a4845] mt-1">
-                            <MapPin className="w-3.5 h-3.5 text-[#4a4845] shrink-0" />
-                            <span className="truncate">{lead.address}</span>
-                          </div>
-                        </div>
-                      </div>
-
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className={`px-2.5 py-1 rounded-full text-[13px] font-semibold ${lead.triggerTone}`}>
-                          {lead.triggerTag}
+                  <div
+                    data-ui
+                    className="mt-5 rounded-xl bg-white p-1 divide-y divide-black/[0.06]"
+                  >
+                    {item.rows.map((row) => (
+                      <div
+                        key={row.label}
+                        className="px-3.5 py-2.5 flex items-center justify-between gap-2 text-[12.5px]"
+                      >
+                        <span title={row.label} className="text-[#4a4845] truncate">
+                          {row.label}
                         </span>
-                        <span className="px-2.5 py-1 rounded-full bg-white text-[#111110] text-[13px] font-medium">
-                          {lead.substrate}
-                        </span>
-                      </div>
-
-                      <p className="text-[16px] text-[#3a3835] leading-[1.55]">
-                        {lead.condition}
-                      </p>
-
-                      <div className="flex items-center justify-between gap-3 pt-2 text-[14px]">
-                        <div className="flex items-center gap-2 min-w-0 text-[#111110] font-semibold">
-                          <Building2 className="w-4 h-4 text-[#4a4845] shrink-0" />
-                          <span className="truncate">{lead.ownerGroup}</span>
-                        </div>
-
                         <span className="font-bold text-[#111110] shrink-0 tabular-nums">
-                          {lead.estScope}
+                          {row.value}
                         </span>
                       </div>
-                    </div>
+                    ))}
                   </div>
                 </div>
               );
             })}
           </div>
         </div>
-      </div>
-
-      {/* Bottom Territory Brief Callout */}
-      <div className="max-w-[1240px] mx-auto px-5 sm:px-8 mt-10 sm:mt-12">
-        <Reveal delayMs={90}>
-          <div className="bg-[#f5f5f4] rounded-2xl p-7 sm:p-9 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-            <div className="max-w-2xl">
-              <h3 className="text-[22px] sm:text-[26px] font-bold text-[#111110] tracking-tight leading-snug">
-                Get your top 10 DFW roofs.
-              </h3>
-              <p className="text-[16px] text-[#4a4845] mt-2 leading-[1.55]">
-                Share your target building size and submarkets. We will send an unmasked estimator walk-sheet built around your crew within 24 hours.
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={openBriefModal}
-              className="shrink-0 h-12 px-7 rounded-full bg-[#111110] hover:bg-[#2b2a28] text-white font-semibold text-[16px] transition-[transform,background-color] duration-150 active:scale-[0.98] flex items-center gap-2 group cursor-pointer"
-            >
-              <span>Request Territory Brief</span>
-              <ArrowRight className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5" />
-            </button>
-          </div>
-        </Reveal>
       </div>
     </section>
   );

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useCallback, useRef } from "react";
 import Link from "next/link";
 import {
   X,
@@ -15,6 +15,7 @@ import {
 import { DepoiiMark } from "./DepoiiLogo";
 import { getOrCreateVisitorId, logVisitorEvent } from "./VisitorTracker";
 import { trackGenerateLead } from "@/lib/analytics";
+import { useDialogAccessibility } from "@/lib/useDialogAccessibility";
 
 interface TrialDemoModalProps {
   isOpen: boolean;
@@ -29,6 +30,7 @@ const TARGET_SIZE_OPTIONS = [
 ];
 
 export function TrialDemoModal({ isOpen, onClose }: TrialDemoModalProps) {
+  const dialogRef = useRef<HTMLDivElement | null>(null);
   const [company, setCompany] = useState("");
   const [territory, setTerritory] = useState("");
   const [sizeRange, setSizeRange] = useState(TARGET_SIZE_OPTIONS[1]);
@@ -47,26 +49,7 @@ export function TrialDemoModal({ isOpen, onClose }: TrialDemoModalProps) {
     onClose();
   }, [onClose]);
 
-  useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [isOpen]);
-
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && isOpen) {
-        handleClose();
-      }
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isOpen, handleClose]);
+  useDialogAccessibility(isOpen, handleClose, dialogRef);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -177,10 +160,12 @@ export function TrialDemoModal({ isOpen, onClose }: TrialDemoModalProps) {
 
       {/* Modal Card */}
       <div
+        ref={dialogRef}
+        tabIndex={-1}
         role="dialog"
         aria-modal="true"
         aria-labelledby="brief-modal-title"
-        className="relative bg-white rounded-3xl shadow-[0_25px_70px_rgba(0,0,0,0.28)] p-6 sm:p-9 max-w-[500px] w-full z-10 text-left"
+        className="relative bg-white rounded-3xl shadow-[0_25px_70px_rgba(0,0,0,0.28)] p-6 sm:p-9 max-w-[500px] w-full z-10 text-left focus:outline-none"
       >
         <button
           onClick={handleClose}
@@ -220,11 +205,10 @@ export function TrialDemoModal({ isOpen, onClose }: TrialDemoModalProps) {
                   id="brief-company"
                   type="text"
                   required
-                  autoFocus
                   value={company}
                   onChange={(e) => setCompany(e.target.value)}
                   placeholder="Lone Star Commercial Roofing"
-                  className="w-full h-11 px-3.5 rounded-xl border border-neutral-300 text-[#111110] placeholder:text-neutral-500 focus:outline-none focus:border-[#111110] text-[14.5px]"
+                  className="w-full h-11 px-3.5 rounded-xl border border-neutral-300 text-[#111110] placeholder:text-neutral-500 focus:border-[#111110] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111110]/25 text-[14.5px]"
                 />
               </div>
 
@@ -239,7 +223,7 @@ export function TrialDemoModal({ isOpen, onClose }: TrialDemoModalProps) {
                   value={territory}
                   onChange={(e) => setTerritory(e.target.value)}
                   placeholder="Irving, North Dallas, Fort Worth Industrial"
-                  className="w-full h-11 px-3.5 rounded-xl border border-neutral-300 text-[#111110] placeholder:text-neutral-500 focus:outline-none focus:border-[#111110] text-[14.5px]"
+                  className="w-full h-11 px-3.5 rounded-xl border border-neutral-300 text-[#111110] placeholder:text-neutral-500 focus:border-[#111110] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111110]/25 text-[14.5px]"
                 />
               </div>
 
@@ -251,7 +235,7 @@ export function TrialDemoModal({ isOpen, onClose }: TrialDemoModalProps) {
                   id="brief-size"
                   value={sizeRange}
                   onChange={(e) => setSizeRange(e.target.value)}
-                  className="w-full h-11 px-3.5 rounded-xl border border-neutral-300 bg-white text-[#111110] focus:outline-none focus:border-[#111110] text-[14.5px]"
+                  className="w-full h-11 px-3.5 rounded-xl border border-neutral-300 bg-white text-[#111110] focus:border-[#111110] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111110]/25 text-[14.5px]"
                 >
                   {TARGET_SIZE_OPTIONS.map((opt) => (
                     <option key={opt} value={opt}>
@@ -272,7 +256,7 @@ export function TrialDemoModal({ isOpen, onClose }: TrialDemoModalProps) {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="estimating@company.com"
-                  className="w-full h-11 px-3.5 rounded-xl border border-neutral-300 text-[#111110] placeholder:text-neutral-500 focus:outline-none focus:border-[#111110] text-[14.5px]"
+                  className="w-full h-11 px-3.5 rounded-xl border border-neutral-300 text-[#111110] placeholder:text-neutral-500 focus:border-[#111110] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111110]/25 text-[14.5px]"
                 />
               </div>
 
@@ -308,7 +292,7 @@ export function TrialDemoModal({ isOpen, onClose }: TrialDemoModalProps) {
 
             <div className="mt-4 pt-3 flex items-center gap-2 text-[13px] font-medium text-[#3a3835]">
               <ShieldCheck className="w-4 h-4 text-[#16a34a] shrink-0" />
-              <span>Built on NWS Storm Reports, DCAD/TAD Rolls, and City Permit Archives</span>
+              <span>Built on 20-year building baselines, NWS hail tracks, and verified ownership lineage</span>
             </div>
           </>
         ) : (
