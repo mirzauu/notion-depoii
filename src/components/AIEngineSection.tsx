@@ -106,14 +106,6 @@ function LifecyclePulseVisual() {
   const [activeIndex, setActiveIndex] = useState(3);
   const [paused, setPaused] = useState(false);
 
-  useEffect(() => {
-    if (prefersReducedMotion || !inView || paused) return;
-    const timer = window.setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % TIMELINE_NODES.length);
-    }, 2200);
-    return () => window.clearInterval(timer);
-  }, [prefersReducedMotion, inView, paused]);
-
   const progressRatio = activeIndex / (TIMELINE_NODES.length - 1);
   const activeNode = TIMELINE_NODES[activeIndex];
 
@@ -485,9 +477,9 @@ export function AIEngineSection() {
       <div className="max-w-[1240px] mx-auto px-5 sm:px-8">
         <div className="max-w-[740px] text-left mb-12 sm:mb-16">
           <h2 className="text-[32px] sm:text-[42px] lg:text-[48px] font-bold text-[#111110] tracking-[-0.03em] leading-[1.1]">
-            Complete property history.{" "}
+            Built for how roofing crews{" "}
             <span className="relative inline-block">
-              Zero guesswork.
+              actually hunt.
               <svg
                 className="absolute -bottom-1.5 sm:-bottom-2 left-0 w-full h-3 text-[#FF9C6D] pointer-events-none overflow-visible"
                 viewBox="0 0 160 16"
@@ -506,7 +498,7 @@ export function AIEngineSection() {
             </span>
           </h2>
           <p className="mt-5 text-[16px] sm:text-[18px] text-[#4a4845] leading-[1.55]">
-            Snapshot databases hand everyone the same flat list. Depoii tracks the multi-decade history of every roof, storm, rival, and owner.
+            Use verified building timelines to reach decision-makers at the exact moment a roof needs attention.
           </p>
         </div>
 
@@ -524,32 +516,30 @@ export function AIEngineSection() {
             topOffsetPx={92}
             bgClass="bg-[#edf4fb]"
           >
-            <div className="lg:col-span-5 text-left">
-              <span className="inline-block px-3 py-1 rounded-full bg-[#1d4ed8] text-white text-[12px] font-semibold tracking-tight">
-                Complete History
-              </span>
+            <div className="lg:col-span-12 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 lg:gap-10 text-left">
+              <div className="max-w-2xl">
+                <span className="inline-block px-3 py-1 rounded-full bg-[#1d4ed8] text-white text-[12px] font-semibold tracking-tight">
+                  Pre-Bid Pipeline
+                </span>
 
-              <h3 className="mt-5 text-[28px] sm:text-[36px] font-bold text-[#111110] tracking-[-0.025em] leading-[1.1]">
-                Every roof’s history on one timeline.
-              </h3>
-              <p className="mt-4 text-[16px] text-[#334155] leading-[1.55]">
-                See construction specs, roof cycles, storms, and ownership—never a flat snapshot.
-              </p>
+                <h3 className="mt-5 text-[28px] sm:text-[36px] font-bold text-[#111110] tracking-[-0.025em] leading-[1.1]">
+                  Catch roofs before they go to bid.
+                </h3>
+                <p className="mt-4 text-[16px] text-[#334155] leading-[1.55]">
+                  Spot buildings entering their replacement window months before an RFP hits the street, so your team sets the spec first.
+                </p>
+              </div>
 
-              <div className="mt-7">
+              <div className="shrink-0">
                 <button
                   type="button"
                   onClick={() => openModal("open-trial")}
                   className="h-11 px-6 rounded-full bg-[#111110] hover:bg-[#2b2a28] text-white text-[14.5px] font-semibold transition-colors cursor-pointer inline-flex items-center gap-2"
                 >
-                  <span>Explore 10 histories</span>
+                  <span>Find pre-bid roofs</span>
                   <ArrowUpRight className="w-4 h-4" />
                 </button>
               </div>
-            </div>
-
-            <div className="lg:col-span-7">
-              <LifecyclePulseVisual />
             </div>
           </StackedSlab>
 
@@ -562,32 +552,30 @@ export function AIEngineSection() {
             topOffsetPx={114}
             bgClass="bg-[#fbf0e9]"
           >
-            <div className="lg:col-span-5 text-left">
-              <span className="inline-block px-3 py-1 rounded-full bg-[#c2410c] text-white text-[12px] font-semibold tracking-tight">
-                War Room &amp; Defense
-              </span>
+            <div className="lg:col-span-12 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 lg:gap-10 text-left">
+              <div className="max-w-2xl">
+                <span className="inline-block px-3 py-1 rounded-full bg-[#c2410c] text-white text-[12px] font-semibold tracking-tight">
+                  Storm Response
+                </span>
 
-              <h3 className="mt-5 text-[28px] sm:text-[36px] font-bold text-[#111110] tracking-[-0.025em] leading-[1.1]">
-                Spot rivals near your past jobs.
-              </h3>
-              <p className="mt-4 text-[16px] text-[#4a3529] leading-[1.55]">
-                Track where competitors win work and protect adjacent roofs across your campuses.
-              </p>
+                <h3 className="mt-5 text-[28px] sm:text-[36px] font-bold text-[#111110] tracking-[-0.025em] leading-[1.1]">
+                  Target hail-hit roofs with zero post-storm work.
+                </h3>
+                <p className="mt-4 text-[16px] text-[#4a3529] leading-[1.55]">
+                  Match NWS hail swaths against recent permit history to isolate damaged properties where no contractor has pulled a permit yet.
+                </p>
+              </div>
 
-              <div className="mt-7">
+              <div className="shrink-0">
                 <button
                   type="button"
                   onClick={() => openModal("open-demo")}
                   className="h-11 px-6 rounded-full bg-[#111110] hover:bg-[#2b2a28] text-white text-[14.5px] font-semibold transition-colors cursor-pointer inline-flex items-center gap-2"
                 >
-                  <span>See corridor share</span>
+                  <span>See storm targets</span>
                   <ArrowUpRight className="w-4 h-4" />
                 </button>
               </div>
-            </div>
-
-            <div className="lg:col-span-7">
-              <CampusRadarVisual />
             </div>
           </StackedSlab>
 
@@ -600,32 +588,30 @@ export function AIEngineSection() {
             topOffsetPx={136}
             bgClass="bg-[#f1f5e8]"
           >
-            <div className="lg:col-span-5 text-left">
-              <span className="inline-block px-3 py-1 rounded-full bg-[#3f6212] text-white text-[12px] font-semibold tracking-tight">
-                Storm &amp; Fit
-              </span>
+            <div className="lg:col-span-12 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 lg:gap-10 text-left">
+              <div className="max-w-2xl">
+                <span className="inline-block px-3 py-1 rounded-full bg-[#3f6212] text-white text-[12px] font-semibold tracking-tight">
+                  Replacement Timing
+                </span>
 
-              <h3 className="mt-5 text-[28px] sm:text-[36px] font-bold text-[#111110] tracking-[-0.025em] leading-[1.1]">
-                Hail hits. Your target list is ready.
-              </h3>
-              <p className="mt-4 text-[16px] text-[#364129] leading-[1.55]">
-                Filter 70,400+ buildings by storm path, roof age, and zero post-storm work.
-              </p>
+                <h3 className="mt-5 text-[28px] sm:text-[36px] font-bold text-[#111110] tracking-[-0.025em] leading-[1.1]">
+                  Filter for aging membranes and expired warranties.
+                </h3>
+                <p className="mt-4 text-[16px] text-[#364129] leading-[1.55]">
+                  Zero in on 15–25+ year TPO, EPDM, or BUR roofs matching your crew’s ideal square footage—skipping recent re-roofs completely.
+                </p>
+              </div>
 
-              <div className="mt-7">
+              <div className="shrink-0">
                 <button
                   type="button"
                   onClick={() => openModal("open-trial")}
                   className="h-11 px-6 rounded-full bg-[#111110] hover:bg-[#2b2a28] text-white text-[14.5px] font-semibold transition-colors cursor-pointer inline-flex items-center gap-2"
                 >
-                  <span>Set crew sweet spot</span>
+                  <span>Filter aged roofs</span>
                   <ArrowUpRight className="w-4 h-4" />
                 </button>
               </div>
-            </div>
-
-            <div className="lg:col-span-7">
-              <StormSieveVisual />
             </div>
           </StackedSlab>
         </div>

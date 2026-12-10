@@ -102,7 +102,7 @@ export function Hero() {
         </h1>
 
         <p className="mt-7 text-[16px] sm:text-[18px] text-[#262523] max-w-[660px] mx-auto font-normal leading-[1.55]">
-          Tell Depoii your ideal building size, DFW corridor, and roof system. It scans 70,000+ commercial roofs to surface properties overdue for replacement or hit by recent storms, before they go to bid.
+          Set your ideal building size, DFW corridor, and roof system, and Depoii scans 70,000+ commercial roofs to surface storm-hit or overdue properties before they go to bid.
         </p>
 
         <div className="mt-8 flex flex-col items-center justify-center gap-3.5 w-full sm:w-auto">
@@ -121,10 +121,6 @@ export function Hero() {
               aria-hidden="true"
             />
           </button>
-
-          <p className="text-[14px] text-[#3f3e3b] font-medium">
-            Custom-built for your DFW corridors · Delivered within 24 hours · No card required
-          </p>
         </div>
       </div>
     </section>

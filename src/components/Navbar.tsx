@@ -341,13 +341,12 @@ export function Navbar() {
               Book walkthrough
             </button>
 
-            <button
-              type="button"
-              onClick={() => dispatchModalEvent("open-trial", "navbar_desktop")}
+            <a
+              href="https://app.depoii.com"
               className="px-4 py-2 text-[14px] font-semibold rounded-full text-white bg-[#111110] hover:bg-[#2b2a28] transition-[transform,background-color] duration-150 active:scale-[0.98] cursor-pointer"
             >
-              Get 10-Roof Brief
-            </button>
+              Sign up / Log in
+            </a>
           </div>
 
           <div className="lg:hidden flex items-center gap-2 shrink-0">
@@ -427,16 +426,13 @@ export function Navbar() {
               >
                 Book walkthrough
               </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  dispatchModalEvent("open-trial", "navbar_mobile");
-                }}
-                className="w-full py-2.5 text-center font-semibold rounded-full text-white bg-[#111110] hover:bg-[#2b2a28] transition-colors duration-150 cursor-pointer"
+              <a
+                href="https://app.depoii.com"
+                onClick={() => setMobileMenuOpen(false)}
+                className="w-full py-2.5 text-center font-semibold rounded-full text-white bg-[#111110] hover:bg-[#2b2a28] transition-colors duration-150 cursor-pointer block"
               >
-                Get 10-Roof Brief
-              </button>
+                Sign up / Log in
+              </a>
             </div>
           </div>
         )}

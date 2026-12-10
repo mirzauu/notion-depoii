@@ -783,8 +783,27 @@ const PLAY_TABS: {
   { id: "brief", label: "Estimator & Pitch Brief", icon: FileCheck2 },
 ];
 
+const PLAY_THEME: Record<PlayId, { tab: string; tray: string }> = {
+  storm: {
+    tab: "bg-[#4A6B82] text-white",
+    tray: "bg-[#4A6B82]",
+  },
+  "war-room": {
+    tab: "bg-[#B55D4C] text-white",
+    tray: "bg-[#B55D4C]",
+  },
+  dossier: {
+    tab: "bg-[#537A5A] text-white",
+    tray: "bg-[#537A5A]",
+  },
+  brief: {
+    tab: "bg-[#B38638] text-white",
+    tray: "bg-[#B38638]",
+  },
+};
+
 export function WorkspaceDemo() {
-  const [activePlay, setActivePlay] = useState<PlayId>("storm");
+  const [activePlay, setActivePlay] = useState<PlayId>("dossier");
   const [activeStormIndex, setActiveStormIndex] = useState<number>(0);
   const [activeWarRoomIndex, setActiveWarRoomIndex] = useState<number>(0);
   const [activePropertyIndex, setActivePropertyIndex] = useState<number>(0);
@@ -836,6 +855,18 @@ export function WorkspaceDemo() {
     }
   }, []);
 
+  useEffect(() => {
+    if (activePlay !== "dossier") return;
+    const interval = setInterval(() => {
+      setActivePropertyIndex((prev) => {
+        const next = (prev + 1) % properties.length;
+        setTimelineStep(properties[next].timeline.length - 1);
+        return next;
+      });
+    }, 55000);
+    return () => clearInterval(interval);
+  }, [activePlay]);
+
   const handlePlaySelect = (nextPlay: PlayId) => {
     setActivePlay(nextPlay);
     syncUrlParams(nextPlay, activePropertyIndex);
@@ -874,7 +905,7 @@ export function WorkspaceDemo() {
   };
 
   return (
-    <section className="py-20 sm:py-24 bg-white" id="platform">
+    <section className="hidden md:block py-20 sm:py-24 bg-white" id="platform">
       <div className="max-w-[1240px] mx-auto px-5 sm:px-8">
         <div className="flex flex-col items-start gap-6 mb-8 sm:mb-10">
           <div className="max-w-[740px] text-left">
@@ -890,7 +921,7 @@ export function WorkspaceDemo() {
           <div
             role="tablist"
             aria-label="Depoii workflows"
-            className="inline-flex flex-wrap items-center gap-1 p-1.5 rounded-2xl bg-[#f4f3ef]"
+            className={`inline-flex flex-wrap items-center gap-1 p-1.5 rounded-2xl transition-colors duration-200 ${PLAY_THEME[activePlay].tray}`}
           >
             {PLAY_TABS.map((play, idx) => {
               const Icon = play.icon;
@@ -909,7 +940,7 @@ export function WorkspaceDemo() {
                   className={`inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl text-[13px] sm:text-[13.5px] font-semibold transition-colors duration-150 cursor-pointer whitespace-nowrap ${
                     isSelected
                       ? "bg-[#111110] text-white"
-                      : "text-[#4a4845] hover:text-[#111110] hover:bg-white/70"
+                      : "text-white/80 hover:text-white hover:bg-white/15"
                   }`}
                 >
                   <Icon className="w-3.5 h-3.5 shrink-0" />
@@ -921,7 +952,9 @@ export function WorkspaceDemo() {
         </div>
 
         {/* Sand Architectural Tray holding borderless White Workspace */}
-        <div className="rounded-[24px] bg-[#eae8e3] p-2.5 sm:p-4">
+        <div
+          className={`rounded-[24px] p-2.5 sm:p-4 transition-colors duration-200 ${PLAY_THEME[activePlay].tray}`}
+        >
           <div
             data-ui
             className="rounded-2xl bg-white text-[#111110] shadow-[0_18px_48px_rgba(17,17,16,0.08)] overflow-hidden text-left"

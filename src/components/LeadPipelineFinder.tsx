@@ -65,10 +65,10 @@ export function LeadPipelineFinder() {
         {/* Part A: Cold Pitch vs. History-Backed Proof Contrast */}
         <div className="max-w-[740px] text-left mb-10 sm:mb-12">
           <h2 className="text-[32px] sm:text-[42px] lg:text-[48px] font-bold text-[#111110] tracking-[-0.03em] leading-[1.1] text-balance">
-            Cold guessing vs. walking in with the building’s history.
+            Stop guessing. Lead with the building’s history.
           </h2>
           <p className="mt-4 max-w-[64ch] text-[16px] sm:text-[18px] text-[#4a4845] leading-[1.55] text-pretty">
-            Asset managers ignore generic inspection blasts. Depoii turns decades of verified roof cycles, NWS radar history, and ownership lineage into an opening angle only an insider would know.
+            Trade generic inspection blasts for verified roof cycles, hail exposure, and the real decision-maker.
           </p>
         </div>
 
@@ -80,10 +80,6 @@ export function LeadPipelineFinder() {
                 <span className="text-[14px] font-bold text-[#4a4845]">
                   Without Depoii
                 </span>
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/80 text-[#4a4845] text-[12px] font-semibold">
-                  <X className="w-3 h-3" />
-                  Static Snapshot
-                </span>
               </div>
 
               <div className="mt-5 text-[14px] text-[#4a4845] leading-relaxed bg-white/75 rounded-xl p-5">
@@ -94,10 +90,6 @@ export function LeadPipelineFinder() {
                   “Hi there, we’re a commercial roofing contractor in Dallas and wanted to see if your building needs a free roof inspection or quote this quarter. Let me know who handles facilities.”
                 </p>
               </div>
-            </div>
-
-            <div className="mt-6 pt-4 border-t border-black/[0.08] text-[13px] text-[#4a4845]">
-              Built from a generic snapshot list with unknown roof history and a shell holding company. Sent to someone who cannot approve a $675k scope.
             </div>
           </div>
 
@@ -112,26 +104,7 @@ export function LeadPipelineFinder() {
                   <span className="text-[14px] font-bold text-[#111110]">
                     With Depoii
                   </span>
-                  <span className="text-[13px] text-[#615d59]">
-                    8600 S Central Expy
-                  </span>
                 </div>
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#dcfce7] text-[#14532d] text-[12px] font-bold">
-                  <Check className="w-3 h-3" />
-                  History-Backed Brief
-                </span>
-              </div>
-
-              <div className="mt-4 flex flex-wrap gap-2 text-[12px]">
-                <span className="px-2.5 py-1 rounded-md bg-[#f4f3ef] font-semibold text-[#111110]">
-                  Built 1956 · 48,200 sq ft Steel Deck
-                </span>
-                <span className="px-2.5 py-1 rounded-md bg-[#f4f3ef] font-semibold text-[#111110]">
-                  2005 45-mil TPO Re-Roof (Year 19)
-                </span>
-                <span className="px-2.5 py-1 rounded-md bg-[#fbf0e9] font-semibold text-[#9a3412]">
-                  NWS 1.75&quot; Hail · Untouched Since
-                </span>
               </div>
 
               <div className="mt-5 text-[14px] text-[#262523] leading-relaxed space-y-3">
