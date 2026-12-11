@@ -239,6 +239,54 @@ export function buildBreadcrumbListJsonLd(
   };
 }
 
+export function buildPropertyPlaceJsonLd(opts: {
+  path: string;
+  name: string;
+  streetAddress: string;
+  city: string;
+  state?: string;
+  county?: string;
+  grossSqFt?: number;
+  cadRecordUrl?: string;
+}): Record<string, unknown> {
+  const fullUrl = `${SITE_URL}${opts.path === "/" ? "" : opts.path}`;
+  return {
+    "@type": "Place",
+    "@id": `${fullUrl}#place`,
+    name: opts.name,
+    url: fullUrl,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: opts.streetAddress,
+      addressLocality: opts.city,
+      addressRegion: opts.state ?? "TX",
+      addressCountry: "US",
+    },
+    ...(opts.county
+      ? {
+          containedInPlace: {
+            "@type": "AdministrativeArea",
+            name: `${opts.county}, Texas`,
+          },
+        }
+      : {}),
+    ...(opts.grossSqFt
+      ? {
+          additionalProperty: [
+            {
+              "@type": "PropertyValue",
+              name: "Gross Building Area",
+              value: opts.grossSqFt,
+              unitCode: "FTK",
+              unitText: "sq ft",
+            },
+          ],
+        }
+      : {}),
+    ...(opts.cadRecordUrl ? { sameAs: [opts.cadRecordUrl] } : {}),
+  };
+}
+
 export function buildFaqPageJsonLd(
   faqs: FAQItem[],
   pathForId = "/"

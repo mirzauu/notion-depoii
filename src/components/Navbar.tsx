@@ -34,6 +34,11 @@ const USE_CASES_LINKS = [
 
 const RESEARCH_LINKS = [
   {
+    href: "/properties",
+    label: "DFW Property Directory",
+    detail: "Verified commercial roof & storm records by city and address",
+  },
+  {
     href: "/research/dfw-commercial-roof-storm-exposure-study",
     label: "DFW Storm Exposure Study",
     detail: "100 verified commercial assets ($437.25M modeled scope)",

@@ -91,6 +91,14 @@ export function Footer() {
             <ul className="space-y-2.5 text-[15px] text-[#4a4845]">
               <li>
                 <Link
+                  href="/properties"
+                  className="hover:text-[#111110] transition-colors"
+                >
+                  DFW Property Directory
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/research/dfw-commercial-roof-storm-exposure-study"
                   className="hover:text-[#111110] transition-colors"
                 >

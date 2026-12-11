@@ -1,6 +1,10 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/seo";
 import { DEPOII_PRODUCTS } from "@/lib/products-data";
+import {
+  getAllCityHubs,
+  getAllIndexableProperties,
+} from "@/lib/properties-data";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
@@ -12,6 +16,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.9,
   }));
 
+  const cityUrls: MetadataRoute.Sitemap = getAllCityHubs().map((hub) => ({
+    url: `${SITE_URL}/properties/${hub.citySlug}`,
+    lastModified,
+    changeFrequency: "weekly",
+    priority: 0.85,
+  }));
+
+  const propertyUrls: MetadataRoute.Sitemap = getAllIndexableProperties().map(
+    (prop) => ({
+      url: `${SITE_URL}/properties/${prop.citySlug}/${prop.slug}`,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    })
+  );
+
   return [
     {
       url: `${SITE_URL}/`,
@@ -20,6 +40,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     ...productUrls,
+    {
+      url: `${SITE_URL}/properties`,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    ...cityUrls,
+    ...propertyUrls,
     {
       url: `${SITE_URL}/pricing`,
       lastModified,
