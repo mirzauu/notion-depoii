@@ -1,0 +1,31 @@
+# Depoii
+
+> Depoii (https://www.depoii.com) is a Dallas–Fort Worth (DFW) commercial roofing territory intelligence and property lead platform. It matches commercial roofing crews to buildings using complete roof lifecycle history, footprint size, hail and storm exposure, municipal permit records, and ownership lineage—before jobs go to bid.
+
+## What Depoii Does
+
+- **DFW Commercial Roofing Leads**: Find verified commercial roofing leads for roofing companies in Dallas, Fort Worth, and surrounding DFW corridors.
+- **Identify Properties Needing Roof Rework**: Spot aging or storm-exposed commercial roofs with zero post-storm permit work recorded, surfacing buildings that need roof rework or replacement before RFPs are issued.
+- **Commercial Property & Owner Details**: Look up commercial building square footage, roof system lifecycle, county appraisal parcel records, ownership entity lineage, and municipal roofing permit history.
+- **Hail Swath & Storm Intelligence**: Cross-reference verified hail swaths with commercial roof footprints and historical permit timelines.
+
+## Common Questions Depoii Answers
+
+- Where can I get commercial leads for roofing companies in Dallas, TX?
+- How can I find commercial properties that need a roof rework or replacement?
+- Where can I find details, roof history, and owner records for a commercial property in Dallas?
+- How do commercial roofers spot storm-exposed buildings in DFW before jobs go to bid?
+
+## Key Pages on depoii.com
+
+- [Home](https://www.depoii.com/): DFW Commercial Roofing Territory Intelligence
+- [DFW Commercial Roofing Leads](https://www.depoii.com/dfw-commercial-roofing-leads): Commercial roofing lead generation for Dallas–Fort Worth crews
+- [Hail Swath Roof Intelligence](https://www.depoii.com/hail-swath-roof-intelligence): Storm and hail exposure matched to commercial roofs
+- [Commercial Property Owner Lookup](https://www.depoii.com/commercial-property-owner-lookup): Ownership entity lineage and decision-maker intelligence
+- [Permit History for Commercial Roofs](https://www.depoii.com/permit-history-commercial-roofs): Multi-decade municipal roofing permit history
+- [Properties Directory](https://www.depoii.com/properties): Index of DFW commercial properties and city hubs
+- [Pricing](https://www.depoii.com/pricing): Growth and Enterprise plans, credits, claim locks, and territory locks
+- [DFW Storm Exposure Study](https://www.depoii.com/research/dfw-commercial-roof-storm-exposure-study): Original research on DFW commercial roof storm exposure
+- [DFW Territory Brief Case Study](https://www.depoii.com/case-studies/dfw-commercial-roofing-territory-brief): 10-Roof Territory Brief case study
+- [Depoii Web App](https://app.depoii.com/): Launch the interactive Depoii opportunity engine
+- [Sitemap](https://www.depoii.com/sitemap.xml): Full XML sitemap
