@@ -900,7 +900,7 @@ export function WorkspaceDemo() {
 
   const handleOpenBriefModal = () => {
     if (typeof window !== "undefined") {
-      window.dispatchEvent(new CustomEvent("open-trial"));
+      window.dispatchEvent(new CustomEvent("open-demo"));
     }
   };
 
@@ -986,8 +986,8 @@ export function WorkspaceDemo() {
                   className="px-2.5 sm:px-3.5 py-1.5 rounded-lg bg-[#111110] hover:bg-[#2b2a28] text-white text-[11.5px] sm:text-[12px] font-semibold transition-colors cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap"
                 >
                   <Lock className="w-3 h-3 text-neutral-300 shrink-0" />
-                  <span className="sm:hidden">Build brief</span>
-                  <span className="hidden sm:inline">Build territory brief</span>
+                  <span className="sm:hidden">Walkthrough</span>
+                  <span className="hidden sm:inline">Book walkthrough</span>
                 </button>
               </div>
             </div>
@@ -1791,7 +1791,7 @@ export function WorkspaceDemo() {
                                 onClick={handleOpenBriefModal}
                                 className="mt-4 w-full py-2.5 rounded-lg bg-white hover:bg-neutral-100 text-[#111110] font-semibold text-[12px] transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
                               >
-                                <span>Get territory brief</span>
+                                <span>Book walkthrough</span>
                                 <ArrowUpRight className="w-3.5 h-3.5" />
                               </button>
                             </div>

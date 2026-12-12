@@ -316,7 +316,7 @@ export default async function PropertyDetailPage({
               </div>
             </div>
 
-            {/* Right Column: Gated Contact & Territory Brief CTA */}
+            {/* Right Column: Gated Contact & Walkthrough CTA */}
             <div className="lg:col-span-5 space-y-6">
               <div className="rounded-2xl bg-[#111110] text-white p-7 space-y-5">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-[12.5px] font-semibold text-[#ffdec4]">

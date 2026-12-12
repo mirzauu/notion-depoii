@@ -463,9 +463,9 @@ export function AIEngineSection() {
     offset: ["start start", "end end"],
   });
 
-  const openModal = (eventName: "open-trial" | "open-demo") => {
+  const openDemoModal = () => {
     if (typeof window !== "undefined") {
-      window.dispatchEvent(new CustomEvent(eventName));
+      window.dispatchEvent(new CustomEvent("open-demo"));
     }
   };
 
@@ -533,7 +533,7 @@ export function AIEngineSection() {
               <div className="shrink-0">
                 <button
                   type="button"
-                  onClick={() => openModal("open-trial")}
+                  onClick={openDemoModal}
                   className="h-11 px-6 rounded-full bg-[#111110] hover:bg-[#2b2a28] text-white text-[14.5px] font-semibold transition-colors cursor-pointer inline-flex items-center gap-2"
                 >
                   <span>Find pre-bid roofs</span>
@@ -569,7 +569,7 @@ export function AIEngineSection() {
               <div className="shrink-0">
                 <button
                   type="button"
-                  onClick={() => openModal("open-demo")}
+                  onClick={openDemoModal}
                   className="h-11 px-6 rounded-full bg-[#111110] hover:bg-[#2b2a28] text-white text-[14.5px] font-semibold transition-colors cursor-pointer inline-flex items-center gap-2"
                 >
                   <span>See storm targets</span>
@@ -605,7 +605,7 @@ export function AIEngineSection() {
               <div className="shrink-0">
                 <button
                   type="button"
-                  onClick={() => openModal("open-trial")}
+                  onClick={openDemoModal}
                   className="h-11 px-6 rounded-full bg-[#111110] hover:bg-[#2b2a28] text-white text-[14.5px] font-semibold transition-colors cursor-pointer inline-flex items-center gap-2"
                 >
                   <span>Filter aged roofs</span>

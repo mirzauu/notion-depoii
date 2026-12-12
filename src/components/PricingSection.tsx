@@ -29,41 +29,22 @@ interface PlanDefinition {
 
 const PLANS: PlanDefinition[] = [
   {
-    id: "growth",
-    name: "Growth",
-    badge: "Small Roofing Team",
-    description:
-      "For commercial crews pursuing aging roofs and post-storm scopes across DFW.",
-    monthlyPrice: 869,
-    annualPrice: 599,
-    annualBilled: 7188,
-    creditsLine: "1,000 shared credits / mo",
-    seatsLine: "3 estimator & sales seats",
-    popular: false,
-    features: [
-      "70,400+ complete DFW property histories",
-      "20-year roof installation & system timelines",
-      "Real-time NWS hail swath & untouched roof filter",
-      "Sweet-spot sq ft & roof age scoring",
-      "27-day property claim lock",
-    ],
-    ctaText: "Start Growth Plan",
-    ctaType: "trial",
-  },
-  {
     id: "enterprise",
     name: "Enterprise",
     badge: "Most Popular",
     description:
-      "Full Competitor War Room, campus defense alerts, and exclusive corridor protection.",
+      "Full Competitor War Room, campus defense alerts, AI picker, and exclusive corridor protection.",
     monthlyPrice: 1885,
     annualPrice: 1299,
     annualBilled: 15588,
-    creditsLine: "2,500 shared credits / mo",
+    creditsLine: "1,000 shared credits / mo",
     seatsLine: "10 seats · 1 Exclusive Territory Lock",
     popular: true,
     features: [
-      "Everything in Growth, plus:",
+      "70,400+ complete DFW property histories & 20-year timelines",
+      "Real-time NWS hail swath & untouched roof filter",
+      "AI picker: 10 properties per month matched to your crew",
+      "27-day property claim lock",
       "Competitor War Room & 30-day rival work share",
       "Campus defense alerts near past jobs",
       "1-click inspection briefs & C-suite outreach angles",
@@ -73,8 +54,8 @@ const PLANS: PlanDefinition[] = [
     ctaType: "demo",
   },
   {
-    id: "enterprise-plus",
-    name: "Enterprise Plus",
+    id: "custom",
+    name: "Custom",
     badge: "Multi-Territory",
     description:
       "Custom multi-corridor coverage and dedicated intelligence for regional & national teams.",
@@ -87,6 +68,7 @@ const PLANS: PlanDefinition[] = [
     features: [
       "Everything in Enterprise, plus:",
       "Custom monthly credit volume across metros",
+      "Custom AI picker property volume per month",
       "Multiple Exclusive Territory Locks",
       "Unlimited estimator & sales seats",
       "Dedicated territory research & onboarding",
@@ -104,9 +86,8 @@ interface CompareGroup {
   rows: {
     feature: string;
     detail?: string;
-    growth: CellValue;
     enterprise: CellValue;
-    enterprisePlus: CellValue;
+    custom: CellValue;
   }[];
 }
 
@@ -118,35 +99,36 @@ const COMPARE_GROUPS: CompareGroup[] = [
       {
         feature: "70,400+ complete DFW property histories",
         detail: "Original build specs, roof age, aerial zones & structural baselines",
-        growth: true,
         enterprise: true,
-        enterprisePlus: true,
+        custom: true,
       },
       {
         feature: "20-year roof replacement & system timeline",
-        growth: true,
         enterprise: true,
-        enterprisePlus: true,
+        custom: true,
       },
       {
         feature: "Real-time NWS hail swath alerts",
         detail: "Cross-filtered to roofs with 0 post-storm work recorded",
-        growth: true,
         enterprise: true,
-        enterprisePlus: true,
+        custom: true,
       },
       {
         feature: "Sweet-spot fit ranking",
         detail: "Custom sq ft, membrane type & age window",
-        growth: true,
         enterprise: true,
-        enterprisePlus: true,
+        custom: true,
+      },
+      {
+        feature: "AI picker recommendations",
+        detail: "Curated commercial properties matched to your crew profile",
+        enterprise: "10 properties / mo",
+        custom: "Custom",
       },
       {
         feature: "Multi-metro expansion corridors",
-        growth: false,
         enterprise: "1 Metro",
-        enterprisePlus: "Custom",
+        custom: "Custom",
       },
     ],
   },
@@ -156,28 +138,24 @@ const COMPARE_GROUPS: CompareGroup[] = [
     rows: [
       {
         feature: "30-day rival contractor work velocity",
-        growth: false,
         enterprise: true,
-        enterprisePlus: true,
+        custom: true,
       },
       {
         feature: "Submarket share gain & loss tracking",
-        growth: false,
         enterprise: true,
-        enterprisePlus: true,
+        custom: true,
       },
       {
         feature: "Campus defense proximity alerts",
         detail: "Alerts when rivals start work near your past jobs",
-        growth: false,
         enterprise: true,
-        enterprisePlus: true,
+        custom: true,
       },
       {
         feature: "Same-owner sister asset detection",
-        growth: false,
         enterprise: true,
-        enterprisePlus: true,
+        custom: true,
       },
     ],
   },
@@ -187,28 +165,24 @@ const COMPARE_GROUPS: CompareGroup[] = [
     rows: [
       {
         feature: "Holding LLC to operating owner lineage",
-        growth: true,
         enterprise: true,
-        enterprisePlus: true,
+        custom: true,
       },
       {
         feature: "Enriched decision-maker direct contacts",
-        growth: "Pooled credits",
         enterprise: "Pooled credits",
-        enterprisePlus: "Custom pool",
+        custom: "Custom pool",
       },
       {
         feature: "1-click field inspection walk-sheets",
-        growth: true,
         enterprise: true,
-        enterprisePlus: true,
+        custom: true,
       },
       {
         feature: "History-backed C-suite outreach angles",
         detail: "Grounded in NWS radar, deck specs & roof timelines",
-        growth: "Standard",
         enterprise: "Full suite",
-        enterprisePlus: "Full suite",
+        custom: "Full suite",
       },
     ],
   },
@@ -218,34 +192,29 @@ const COMPARE_GROUPS: CompareGroup[] = [
     rows: [
       {
         feature: "Monthly shared team credits",
-        growth: "1,000 / mo",
-        enterprise: "2,500 / mo",
-        enterprisePlus: "Custom",
+        enterprise: "1,000 / mo",
+        custom: "Custom",
       },
       {
         feature: "Estimator & sales seats included",
-        growth: "3 seats",
         enterprise: "10 seats",
-        enterprisePlus: "Unlimited",
+        custom: "Unlimited",
       },
       {
         feature: "Active pursuit property claim lock",
-        growth: "27 days",
         enterprise: "27 days",
-        enterprisePlus: "Custom",
+        custom: "Custom",
       },
       {
         feature: "Exclusive Territory Lock",
         detail: "Capped at 2 contractors per territory overall",
-        growth: false,
         enterprise: "1 Corridor",
-        enterprisePlus: "Multiple",
+        custom: "Multiple",
       },
       {
-        feature: "24-hour custom territory brief onboarding",
-        growth: true,
+        feature: "Custom territory onboarding",
         enterprise: true,
-        enterprisePlus: true,
+        custom: true,
       },
     ],
   },
@@ -295,9 +264,9 @@ export function PricingSection() {
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
   const [activeCategory, setActiveCategory] = useState<CompareCategory>("all");
 
-  const handleCta = (type: "trial" | "demo") => {
+  const handleCta = () => {
     if (typeof window !== "undefined") {
-      window.dispatchEvent(new CustomEvent(type === "demo" ? "open-demo" : "open-trial"));
+      window.dispatchEvent(new CustomEvent("open-demo"));
     }
   };
 
@@ -312,7 +281,7 @@ export function PricingSection() {
 
   return (
     <div className="bg-white text-[#111110]">
-      {/* Band 1: Apollo-Style Pricing Hero, Toggle & 3 Tier Cards on Warm Sand */}
+      {/* Band 1: Pricing Hero, Toggle & 2 Tier Cards on Warm Sand */}
       <section className="pt-14 pb-20 sm:pt-20 sm:pb-24 bg-[#f4f3ef] border-b border-black/[0.07]">
         <div className="max-w-[1240px] mx-auto px-5 sm:px-8">
           <div className="max-w-[820px] mx-auto text-center">
@@ -372,8 +341,8 @@ export function PricingSection() {
             </div>
           </div>
 
-          {/* 3-Column Tier Grid */}
-          <div className="mt-12 grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+          {/* 2-Column Tier Grid */}
+          <div className="mt-12 grid grid-cols-1 md:grid-cols-2 max-w-[920px] mx-auto gap-6 items-stretch">
             {PLANS.map((plan) => {
               const price = billingCycle === "annual" ? plan.annualPrice : plan.monthlyPrice;
               const isHighlighted = plan.popular;
@@ -467,7 +436,7 @@ export function PricingSection() {
 
                     <button
                       type="button"
-                      onClick={() => handleCta(plan.ctaType)}
+                      onClick={handleCta}
                       className={`mt-6 w-full min-h-[48px] py-3 px-6 rounded-full font-semibold text-[15.5px] flex items-center justify-center gap-2 transition-colors duration-150 active:scale-[0.98] cursor-pointer ${
                         isHighlighted
                           ? "bg-[#c2410c] hover:bg-[#9a3412] text-white"
@@ -531,7 +500,7 @@ export function PricingSection() {
                 27-day active pursuit claim lock
               </h2>
               <p className="mt-2 text-[14.5px] text-[#4a4845] leading-[1.55]">
-                When your estimator unlocks a commercial building on Growth or Enterprise, Depoii puts a 27-day claim lock on that asset so your active inspection isn’t duplicated.
+                When your estimator unlocks a commercial building on Enterprise or Custom, Depoii puts a 27-day claim lock on that asset so your active inspection isn’t duplicated.
               </p>
             </div>
 
@@ -588,26 +557,20 @@ export function PricingSection() {
           </div>
 
           <div className="overflow-x-auto border-t border-black/[0.09]">
-            <table className="w-full min-w-[720px] text-left border-collapse">
+            <table className="w-full min-w-[600px] text-left border-collapse">
               <thead>
                 <tr className="border-b border-black/[0.09]">
-                  <th className="py-5 pr-6 w-[40%] text-[14px] font-bold text-[#111110] align-bottom">
+                  <th className="py-5 pr-6 w-[52%] text-[14px] font-bold text-[#111110] align-bottom">
                     Capabilities
                   </th>
-                  <th className="py-5 px-4 w-[20%] text-center align-bottom">
-                    <div className="text-[16px] font-bold text-[#111110]">Growth</div>
-                    <div className="text-[12.5px] font-medium text-[#615d59] mt-0.5 tabular-nums">
-                      ${billingCycle === "annual" ? "599" : "869"}/mo
-                    </div>
-                  </th>
-                  <th className="py-5 px-4 w-[20%] text-center align-bottom bg-[#fff5ed]/60 rounded-t-xl">
+                  <th className="py-5 px-4 w-[24%] text-center align-bottom bg-[#fff5ed]/60 rounded-t-xl">
                     <div className="text-[16px] font-bold text-[#9a3412]">Enterprise</div>
                     <div className="text-[12.5px] font-medium text-[#9a3412] mt-0.5 tabular-nums">
                       ${billingCycle === "annual" ? "1,299" : "1,885"}/mo
                     </div>
                   </th>
-                  <th className="py-5 pl-4 w-[20%] text-center align-bottom">
-                    <div className="text-[16px] font-bold text-[#111110]">Enterprise Plus</div>
+                  <th className="py-5 pl-4 w-[24%] text-center align-bottom">
+                    <div className="text-[16px] font-bold text-[#111110]">Custom</div>
                     <div className="text-[12.5px] font-medium text-[#615d59] mt-0.5">
                       Custom
                     </div>
@@ -620,7 +583,7 @@ export function PricingSection() {
                   <React.Fragment key={group.id}>
                     <tr className="bg-[#f4f3ef]">
                       <td
-                        colSpan={4}
+                        colSpan={3}
                         className="py-3 px-4 text-[13px] font-bold text-[#111110] tracking-tight"
                       >
                         {group.title}
@@ -641,14 +604,11 @@ export function PricingSection() {
                             </div>
                           )}
                         </td>
-                        <td className="py-3.5 px-4 text-center">
-                          {renderMatrixCell(row.growth)}
-                        </td>
                         <td className="py-3.5 px-4 text-center bg-[#fff5ed]/40">
                           {renderMatrixCell(row.enterprise, true)}
                         </td>
                         <td className="py-3.5 pl-4 text-center">
-                          {renderMatrixCell(row.enterprisePlus)}
+                          {renderMatrixCell(row.custom)}
                         </td>
                       </tr>
                     ))}
@@ -710,7 +670,7 @@ export function PricingSection() {
             <span>Expanding across Texas or need custom corridor mapping? </span>
             <button
               type="button"
-              onClick={() => handleCta("demo")}
+              onClick={handleCta}
               className="font-semibold text-[#111110] hover:text-[#c2410c] underline underline-offset-4 cursor-pointer transition-colors"
             >
               Talk to our territory team

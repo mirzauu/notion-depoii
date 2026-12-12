@@ -637,7 +637,7 @@ export default function DfwStormExposureStudyPage() {
                   href="/case-studies/dfw-commercial-roofing-territory-brief"
                   className="inline-flex items-center gap-2 text-[15px] font-semibold text-[#c2410c] hover:text-[#9a3412]"
                 >
-                  <span>Read the DFW Territory Brief Case Study Template</span>
+                  <span>Read the DFW Commercial Workflow Case Study Template</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
@@ -649,7 +649,7 @@ export default function DfwStormExposureStudyPage() {
                   Pull unpermitted storm-exposed roofs for your corridor.
                 </h2>
                 <p className="mt-3 text-[16px] text-neutral-300 leading-[1.55]">
-                  Request a 10-Roof Territory Brief within 24 hours—scoped to your crew&apos;s square-footage band and capped at 2 contractors per territory.
+                  Book a territory walkthrough scoped to your crew&apos;s square-footage band—workspace access is capped at 2 contractors per territory.
                 </p>
               </div>
               <ModalActionButtons source="research_study_bottom_cta" tone="dark" />

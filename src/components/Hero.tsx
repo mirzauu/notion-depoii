@@ -110,12 +110,12 @@ export function Hero() {
             type="button"
             onClick={() => {
               if (typeof window !== "undefined") {
-                window.dispatchEvent(new CustomEvent("open-trial"));
+                window.dispatchEvent(new CustomEvent("open-demo"));
               }
             }}
             className="w-full sm:w-auto h-12 px-8 rounded-full text-white font-semibold text-[16px] bg-[#111110] hover:bg-[#2b2a28] transition-[transform,background-color] duration-150 active:scale-[0.98] flex items-center justify-center gap-2 group cursor-pointer"
           >
-            <span>Get My 10-Roof Territory Brief</span>
+            <span>Book a Territory Walkthrough</span>
             <ArrowRight
               className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5 shrink-0"
               aria-hidden="true"

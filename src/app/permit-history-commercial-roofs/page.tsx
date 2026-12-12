@@ -320,7 +320,7 @@ export default function PermitHistoryCommercialRoofsPage() {
       }}
       bottomCta={{
         heading: "Check roof age and permit gaps across your DFW corridors.",
-        body: "Request a 10-Roof Territory Brief within 24 hours—each building screened for age, storm exposure, and post-storm permit status.",
+        body: "Book a live walkthrough to review properties in your zone screened for age, storm exposure, and post-storm permit status.",
       }}
     />
   );

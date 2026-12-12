@@ -24,14 +24,9 @@ export const FAQS: FAQItem[] = [
       "Static property tools only give you a snapshot—everyone sees the same address rows with zero lifecycle urgency. Depoii tracks the complete multi-decade history of every building so you spot aging or storm-exposed roofs with zero post-storm work recorded, before jobs ever hit RFP.",
   },
   {
-    question: "What do we get in our 10-Roof Territory Brief?",
-    answer:
-      "You tell us your company name, primary DFW corridors, and target building size. Within 24 hours, we send a walk-sheet of 10 commercial buildings in your sweet spot with square footage, complete roof installation timeline, storm exposure, owner entity lineage, and verified citations.",
-  },
-  {
     question: "How do claim locks and territory locks work?",
     answer:
-      "Growth includes 1,000 monthly credits, 70K+ complete building histories, hail swath alerts, and a 27-day claim lock on individual properties your crew is pursuing. Enterprise includes 2,500 monthly credits, the full Competitor War Room and C-suite brief suite, 10 seats, direct priority support, and 1 Exclusive Territory Lock for your corridor.",
+      "Enterprise includes 1,000 monthly credits, AI picker (10 properties per month matched to your crew), 70K+ complete building histories, hail swath alerts, a 27-day claim lock on pursued properties, the full Competitor War Room and C-suite brief suite, 10 seats, direct priority support, and 1 Exclusive Territory Lock for your corridor. Custom plans add multi-territory locks, custom credit pools, and unlimited seats.",
   },
 ];
 
@@ -333,25 +328,15 @@ export function getLandingJsonLd() {
       offers: [
         {
           "@type": "Offer",
-          name: "Starter",
-          price: "249",
-          priceCurrency: "USD",
-          availability: "https://schema.org/InStock",
-          url: `${SITE_URL}/pricing`,
-        },
-        {
-          "@type": "Offer",
-          name: "Growth",
-          price: "599",
-          priceCurrency: "USD",
-          availability: "https://schema.org/InStock",
-          url: `${SITE_URL}/pricing`,
-        },
-        {
-          "@type": "Offer",
           name: "Enterprise",
           price: "1299",
           priceCurrency: "USD",
+          availability: "https://schema.org/InStock",
+          url: `${SITE_URL}/pricing`,
+        },
+        {
+          "@type": "Offer",
+          name: "Custom",
           availability: "https://schema.org/InStock",
           url: `${SITE_URL}/pricing`,
         },

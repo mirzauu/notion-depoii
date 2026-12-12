@@ -170,7 +170,7 @@ export default function HailSwathRoofIntelligencePage() {
               { label: "Replacement Fit", value: "19–22 yr TPO / Mod-Bit + Hail" },
               { label: "Restoration Fit", value: "17 yr Ballasted EPDM + 1.50\" Hail" },
               { label: "Warranty Filter", value: "2018 60-mil TPO flagged maint.", accent: true },
-              { label: "Walk-Sheet Delivery", value: PLATFORM_FACTS.territoryBriefOffer.deliverySla },
+              { label: "Walkthrough SLA", value: PLATFORM_FACTS.walkthroughSla },
             ],
           },
         ],
@@ -310,17 +310,17 @@ export default function HailSwathRoofIntelligencePage() {
             ctaLabel: "Explore permit timelines",
           },
           {
-            title: "DFW Territory Brief Case Study",
+            title: "DFW Commercial Workflow Case Study",
             description:
-              "See how 4 illustrative sample property scenarios translate storm and age signals into estimator briefs.",
+              "See how 4 illustrative sample property scenarios translate storm and age signals into estimator workflows.",
             href: "/case-studies/dfw-commercial-roofing-territory-brief",
-            ctaLabel: "View territory brief workflow",
+            ctaLabel: "View case study workflow",
           },
         ],
       }}
       bottomCta={{
         heading: "Spot unpermitted storm-exposed roofs in your corridor.",
-        body: "Request a 10-Roof Territory Brief filtered to recent hail tracks and your crew's target roof sizes.",
+        body: "Book a live territory walkthrough filtered to recent hail tracks and your crew's target roof sizes.",
       }}
     />
   );

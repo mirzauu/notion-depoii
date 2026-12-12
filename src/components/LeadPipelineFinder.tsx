@@ -50,9 +50,9 @@ const MORNING_BRIEFS = [
 ];
 
 export function LeadPipelineFinder() {
-  const openBriefModal = () => {
+  const openWalkthroughModal = () => {
     if (typeof window !== "undefined") {
-      window.dispatchEvent(new CustomEvent("open-trial"));
+      window.dispatchEvent(new CustomEvent("open-demo"));
     }
   };
 
@@ -132,7 +132,7 @@ export function LeadPipelineFinder() {
               </span>
               <button
                 type="button"
-                onClick={openBriefModal}
+                onClick={openWalkthroughModal}
                 className="text-[13.5px] font-bold text-[#111110] hover:text-[#c2410c] inline-flex items-center gap-1 cursor-pointer transition-colors"
               >
                 <span>See this for your corridor</span>

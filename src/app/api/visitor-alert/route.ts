@@ -7,17 +7,12 @@ import { SITE_URL } from "@/lib/seo";
 export const dynamic = "force-dynamic";
 
 const HIGH_INTENT_PATTERNS = [
-  "10-Roof",
-  "Territory Brief",
-  "Include in My Brief",
-  "Owner Brief",
-  "Corridor to Brief",
-  "Starter Plan",
-  "Growth Plan",
   "Book walkthrough",
+  "Book a Territory Walkthrough",
   "Reserve Enterprise Territory",
+  "Contact Sales",
   "Talk to our territory team",
-  "open-trial",
+  "Sign up / Log in",
   "open-demo",
   "Typed in email",
   "Claim",

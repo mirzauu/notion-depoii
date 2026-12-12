@@ -24,7 +24,7 @@ import {
 } from "@/lib/seo";
 
 const PAGE_PATH = "/case-studies/dfw-commercial-roofing-territory-brief";
-const PAGE_TITLE = "DFW Commercial Roofing Territory Brief: Workflow & Outcome Template";
+const PAGE_TITLE = "DFW Commercial Roofing Workflow & Outcome Template";
 const PAGE_DESCRIPTION =
   "How a DFW commercial roofing crew triages illustrative property workflows alongside verified DCAD Sector 1 and Sector 4 opportunity totals and pending outcome metrics.";
 
@@ -36,7 +36,7 @@ export const metadata: Metadata = buildPageMetadata({
   publishedTime: "2026-10-15T00:00:00Z",
   modifiedTime: "2026-11-26T00:00:00Z",
   imagePath: "/assets/aerials/dcad-4100.jpg",
-  imageAlt: "DFW commercial roof territory brief property workflow aerial",
+  imageAlt: "DFW commercial roof corridor property workflow aerial",
 });
 
 const SCENARIO_IMAGES: Record<string, { src: string; alt: string }> = {
@@ -77,7 +77,7 @@ export default function DfwTerritoryBriefCaseStudyPage() {
       dateModified: "2026-11-26T00:00:00Z",
       imagePath: "/assets/aerials/dcad-4100.jpg",
       keywords: [
-        "DFW commercial roofing territory brief",
+        "DFW commercial roofing corridor workflow",
         "commercial roof estimating workflow",
         "Dallas commercial roofing case study",
       ],
@@ -86,7 +86,7 @@ export default function DfwTerritoryBriefCaseStudyPage() {
       [
         { name: "Home", path: "/" },
         { name: "Case Studies", path: PAGE_PATH },
-        { name: "DFW Territory Brief", path: PAGE_PATH },
+        { name: "DFW Commercial Workflow", path: PAGE_PATH },
       ],
       PAGE_PATH
     ),
@@ -115,17 +115,17 @@ export default function DfwTerritoryBriefCaseStudyPage() {
                   </Link>
                 </li>
                 <li aria-hidden="true">/</li>
-                <li className="font-medium text-[#111110]">DFW Territory Brief Case Study</li>
+                <li className="font-medium text-[#111110]">DFW Commercial Workflow Case Study</li>
               </ol>
             </nav>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
               <div className="lg:col-span-7 text-left">
                 <h1 className="text-[32px] sm:text-[44px] lg:text-[52px] font-bold tracking-[-0.035em] leading-[1.08] text-[#111110]">
-                  DFW commercial roofing territory brief workflow.
+                  DFW commercial roofing triage workflow.
                 </h1>
                 <p className="mt-5 text-[16px] sm:text-[18px] text-[#4a4845] leading-[1.55] max-w-2xl">
-                  Structured territory brief template pairing four illustrative DFW property triage scenarios with verified DCAD Sector 1 and Sector 4 corridor benchmarks.
+                  Structured workflow template pairing four illustrative DFW property triage scenarios with verified DCAD Sector 1 and Sector 4 corridor benchmarks.
                 </p>
 
                 <div className="mt-6 rounded-2xl bg-white p-5 border-l-4 border-[#c2410c]">
@@ -146,13 +146,13 @@ export default function DfwTerritoryBriefCaseStudyPage() {
                 <div className="relative aspect-[16/11] w-full rounded-2xl overflow-hidden bg-neutral-200">
                   <Image
                     src="/assets/aerials/dcad-4100.jpg"
-                    alt="DFW commercial warehouse roof analyzed in territory brief workflow"
+                    alt="DFW commercial warehouse roof analyzed in corridor workflow"
                     fill
                     priority
                     className="object-cover"
                   />
                   <div className="absolute bottom-3 left-3 px-3 py-1 rounded-md bg-[#111110]/85 text-white text-[13px] font-medium">
-                    10-Roof Territory Brief · 24-Hour Delivery
+                    DFW Corridor Workflow · Sector 1 &amp; 4 Benchmarks
                   </div>
                 </div>
               </div>
@@ -277,10 +277,10 @@ export default function DfwTerritoryBriefCaseStudyPage() {
                   {PLATFORM_FACTS.territoryCap}
                 </p>
                 <p className="text-[16px] font-semibold text-[#111110]">
-                  Exclusivity &amp; 24-Hour Brief SLA
+                  Territory Exclusivity &amp; Statutory Context
                 </p>
                 <p className="text-[14px] text-[#4a4845] leading-relaxed">
-                  10-Roof Territory Briefs ship within 24 hours; {COMBINED_SECTOR1_SECTOR4_TOTALS.statutoryNoticeContext}.
+                  Workspace access is capped at 2 contractors per DFW territory; {COMBINED_SECTOR1_SECTOR4_TOTALS.statutoryNoticeContext}.
                 </p>
               </div>
             </div>
@@ -369,10 +369,10 @@ export default function DfwTerritoryBriefCaseStudyPage() {
             <div className="rounded-2xl bg-[#111110] text-white p-8 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
               <div className="max-w-2xl">
                 <h2 className="text-[26px] sm:text-[34px] font-bold text-white tracking-[-0.025em] leading-[1.15]">
-                  Build your custom 10-Roof Territory Brief in 24 hours.
+                  Walk through live DFW commercial roofs in your corridor.
                 </h2>
                 <p className="mt-3 text-[16px] text-neutral-300 leading-[1.55]">
-                  Give us your DFW corridors and square-footage sweet spot. We return 10 qualified commercial roofs with age, hail, permit, and owner trails.
+                  Give us your DFW corridors and square-footage sweet spot. We will walk you through qualified commercial roofs with age, hail, permit, and owner trails.
                 </p>
               </div>
               <ModalActionButtons source="case_study_bottom_cta" tone="dark" />

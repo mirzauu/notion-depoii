@@ -25,17 +25,12 @@ export interface MicroAction {
 }
 
 const HIGH_INTENT_CTA_PATTERNS = [
-  "10-Roof",
-  "Territory Brief",
-  "Include in My Brief",
-  "Owner Brief",
-  "Corridor to Brief",
-  "Starter Plan",
-  "Growth Plan",
   "Book walkthrough",
+  "Book a Territory Walkthrough",
   "Reserve Enterprise Territory",
+  "Contact Sales",
   "Talk to our territory team",
-  "open-trial",
+  "Sign up / Log in",
   "open-demo",
   "Claim",
 ];
@@ -287,11 +282,7 @@ export function VisitorTracker() {
       }
     };
 
-    // 2b. Modal Trigger Custom Events (open-trial, open-demo)
-    const handleOpenTrialEvent = (e: Event) => {
-      const detail = (e as CustomEvent<{ source?: string }>).detail;
-      recordAction("modal", "Opened open-trial modal (10-Roof Brief)", detail?.source);
-    };
+    // 2b. Modal Trigger Custom Events (open-demo)
     const handleOpenDemoEvent = (e: Event) => {
       const detail = (e as CustomEvent<{ source?: string }>).detail;
       recordAction("modal", "Opened open-demo modal (Walkthrough)", detail?.source);
@@ -404,7 +395,6 @@ export function VisitorTracker() {
 
     // Attach all listeners
     document.addEventListener("click", handleDocumentClick, { capture: true });
-    window.addEventListener("open-trial", handleOpenTrialEvent);
     window.addEventListener("open-demo", handleOpenDemoEvent);
     window.addEventListener("scroll", handleScroll, { passive: true });
     document.addEventListener("input", handleInput, { passive: true });
@@ -413,7 +403,6 @@ export function VisitorTracker() {
 
     return () => {
       document.removeEventListener("click", handleDocumentClick, { capture: true });
-      window.removeEventListener("open-trial", handleOpenTrialEvent);
       window.removeEventListener("open-demo", handleOpenDemoEvent);
       window.removeEventListener("scroll", handleScroll);
       document.removeEventListener("input", handleInput);

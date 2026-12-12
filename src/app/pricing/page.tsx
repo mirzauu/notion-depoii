@@ -13,7 +13,7 @@ import {
 export const metadata: Metadata = buildPageMetadata({
   title: "Pricing & Territory Plans",
   description:
-    "Compare Depoii Growth, Enterprise, and Enterprise Plus plans for DFW commercial roofing teams—shared credits, 27-day property claim locks, and exclusive corridor locks.",
+    "Compare Depoii Enterprise and Custom plans for DFW commercial roofing teams—1,000 monthly credits, AI picker (10 properties/mo), 27-day property claim locks, and exclusive corridor locks.",
   path: "/pricing",
 });
 

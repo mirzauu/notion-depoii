@@ -32,9 +32,9 @@ const FAQS = [
       "Yes. In verified Sector 1 and Sector 4 DCAD dossiers, institutional owners such as Sandy Lake Road Dev Co, Lit Hw1 Lp, and Prologis appear across multiple high-square-footage assets, allowing reps to spot portfolio-level roof exposure.",
   },
   {
-    question: "How are owner trails delivered in the 10-Roof Territory Brief?",
+    question: "How are owner trails delivered inside Depoii?",
     answer:
-      "Within 24 hours of submitting your target DFW corridors and square-footage band, you receive 10 matched commercial buildings with unmasked DCAD/TAD owner records, operating entity context, and storm/permit citations.",
+      "Inside the workspace and during your live territory walkthrough, properties in your target DFW corridors include unmasked DCAD/TAD owner records, operating entity context, and storm/permit citations.",
   },
 ];
 
@@ -84,7 +84,7 @@ export default function CommercialPropertyOwnerLookupPage() {
         h1: "Commercial property owner lookup beyond LLC shells.",
         subtitle:
           "Connect Dallas CAD and Tarrant CAD commercial tax rolls to Texas corporate entity records so your reps reach facility directors instead of dead-end holding LLCs.",
-        trustNote: `10 unmasked DFW owner-entity roofs delivered ${PLATFORM_FACTS.territoryBriefOffer.deliverySla.toLowerCase()} · DCAD, TAD & TX Corporate Records.`,
+        trustNote: `Unmasked DFW owner-entity intelligence · Walkthroughs ${PLATFORM_FACTS.walkthroughSla.toLowerCase()} · DCAD, TAD & TX Corporate Records.`,
         imageSrc: "/assets/aerials/dcad-outside.jpg",
         imageAlt: "Commercial industrial building along Stemmons corridor in Dallas",
         imageCaption: "11411 Stemmons Fwy · DCAD Ownership Trail",
@@ -110,9 +110,9 @@ export default function CommercialPropertyOwnerLookupPage() {
             source: "Each building tied to county account & owner of record",
           },
           {
-            value: "10 roofs",
-            label: "Unmasked owner-entity brief in 24 hours",
-            source: "Prepared for your target DFW corridors, no card required",
+            value: "10/mo",
+            label: "AI picker owner-matched properties per month",
+            source: "Matched to your target DFW corridors and building size band",
           },
         ],
       }}
@@ -150,7 +150,7 @@ export default function CommercialPropertyOwnerLookupPage() {
               { label: "Registry Source", value: "Texas Corporate Entity Records" },
               { label: "Portfolio Visibility", value: "Multi-site owner grouping" },
               { label: "Target Roles", value: "VP Asset Mgmt / Facilities Dir." },
-              { label: "Brief Format", value: "Unmasked 10-Roof Walk-Sheet", accent: true },
+              { label: "Dossier Output", value: "Unmasked Owner & Walk-Sheet", accent: true },
             ],
           },
           {
@@ -289,7 +289,7 @@ export default function CommercialPropertyOwnerLookupPage() {
       relatedLinks={{
         heading: "Connect ownership lookup to leads and permit history",
         intro:
-          "Pair verified corporate trails with roof-age timelines and territory brief workflows.",
+          "Pair verified corporate trails with roof-age timelines and DFW corridor workflows.",
         items: [
           {
             title: "DFW Commercial Roofing Leads",
@@ -306,7 +306,7 @@ export default function CommercialPropertyOwnerLookupPage() {
             ctaLabel: "Check permit history",
           },
           {
-            title: "DFW Territory Brief Case Study",
+            title: "DFW Commercial Workflow Case Study",
             description:
               "Walk through 4 illustrative property scenarios and contractor outcome templates.",
             href: "/case-studies/dfw-commercial-roofing-territory-brief",
@@ -315,8 +315,8 @@ export default function CommercialPropertyOwnerLookupPage() {
         ],
       }}
       bottomCta={{
-        heading: "Get 10 unmasked DFW property owners in your corridor.",
-        body: "Tell us your target DFW submarkets and square-footage range. We will send 10 matched roofs with owner trails within 24 hours.",
+        heading: "Inspect unmasked DFW property owners in your corridor.",
+        body: "Tell us your target DFW submarkets and square-footage range. Book a live walkthrough to review matched roofs with owner trails.",
       }}
     />
   );

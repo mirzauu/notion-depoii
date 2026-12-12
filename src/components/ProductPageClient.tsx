@@ -23,7 +23,7 @@ import {
   type DepoiiProduct,
 } from "@/lib/products-data";
 
-function openModal(eventName: "open-trial" | "open-demo", source: string) {
+function openModal(eventName: "open-demo", source: string) {
   if (typeof window !== "undefined") {
     window.dispatchEvent(new CustomEvent(eventName, { detail: { source } }));
   }
@@ -106,20 +106,19 @@ export function ProductPageClient({
               <div className="mt-7 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                 <button
                   type="button"
-                  onClick={() => openModal("open-trial", `product_${product.slug}_hero`)}
+                  onClick={() => openModal("open-demo", `product_${product.slug}_hero`)}
                   className="card-press min-h-12 px-6 py-3 rounded-full bg-[#111110] hover:bg-[#2b2a28] text-white font-semibold text-[15px] inline-flex items-center justify-center gap-2 cursor-pointer"
                 >
-                  <span>{product.primaryCtaLabel}</span>
+                  <span>{product.secondaryCtaLabel}</span>
                   <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
                 </button>
 
-                <button
-                  type="button"
-                  onClick={() => openModal("open-demo", `product_${product.slug}_hero`)}
+                <a
+                  href="https://app.depoii.com"
                   className="card-press min-h-12 px-5 py-3 rounded-full bg-[#f4f3ef] hover:bg-[#eae8e3] text-[#111110] font-semibold text-[14.5px] inline-flex items-center justify-center cursor-pointer"
                 >
-                  {product.secondaryCtaLabel}
-                </button>
+                  Sign up / Log in
+                </a>
               </div>
 
               <div className="mt-9 pt-6 border-t border-black/[0.08] grid grid-cols-3 gap-4 divide-x divide-black/[0.08]">

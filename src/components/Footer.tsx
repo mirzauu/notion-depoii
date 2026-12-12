@@ -110,7 +110,7 @@ export function Footer() {
                   href="/case-studies/dfw-commercial-roofing-territory-brief"
                   className="hover:text-[#111110] transition-colors"
                 >
-                  DFW Territory Brief Case Study
+                  DFW Commercial Workflow Case Study
                 </Link>
               </li>
             </ul>

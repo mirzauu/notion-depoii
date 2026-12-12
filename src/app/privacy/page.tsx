@@ -14,7 +14,7 @@ import {
 const PAGE_PATH = "/privacy";
 const PAGE_TITLE = "Privacy Policy";
 const PAGE_DESCRIPTION =
-  "How Depoii handles business contact and territory details submitted for 10-Roof Territory Briefs and commercial roofing territory walkthroughs.";
+  "How Depoii handles business contact and territory details submitted for commercial roofing territory walkthroughs.";
 
 export const metadata: Metadata = buildPageMetadata({
   title: PAGE_TITLE,
@@ -55,7 +55,7 @@ export default function PrivacyPage() {
             Privacy Policy
           </h1>
           <p className="mt-4 text-[16px] text-[#4a4845] leading-relaxed">
-            Depoii collects business contact and territory details that you submit when requesting a 10-Roof Territory Brief or product walkthrough. We use that information solely to prepare territory intelligence for your roofing team and respond to your request.
+            Depoii collects business contact and territory details that you submit when requesting a product walkthrough. We use that information solely to prepare territory intelligence for your roofing team and respond to your request.
           </p>
           <p className="mt-4 text-[16px] text-[#4a4845] leading-relaxed">
             Property and weather analytics displayed in Depoii are compiled from public municipal building permit archives, county appraisal rolls, and National Weather Service storm records.

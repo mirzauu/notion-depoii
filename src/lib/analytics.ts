@@ -22,15 +22,6 @@ export function trackEvent(
   window.gtag("event", eventName, params);
 }
 
-export function trackOpenTrial(source = "unknown"): void {
-  trackEvent("open-trial", {
-    event_category: "conversion_modal",
-    event_label: "10-Roof Territory Brief",
-    trigger_source: source,
-    page_path: typeof window !== "undefined" ? window.location.pathname : "/",
-  });
-}
-
 export function trackOpenDemo(source = "unknown"): void {
   trackEvent("open-demo", {
     event_category: "conversion_modal",
@@ -41,7 +32,7 @@ export function trackOpenDemo(source = "unknown"): void {
 }
 
 export function trackGenerateLead(input: {
-  leadType: "trial_brief" | "walkthrough_demo";
+  leadType: "walkthrough_demo";
   source: string;
   territory?: string;
   sizeRange?: string;

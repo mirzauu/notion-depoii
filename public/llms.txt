@@ -24,8 +24,8 @@
 - [Commercial Property Owner Lookup](https://www.depoii.com/commercial-property-owner-lookup): Ownership entity lineage and decision-maker intelligence
 - [Permit History for Commercial Roofs](https://www.depoii.com/permit-history-commercial-roofs): Multi-decade municipal roofing permit history
 - [Properties Directory](https://www.depoii.com/properties): Index of DFW commercial properties and city hubs
-- [Pricing](https://www.depoii.com/pricing): Growth and Enterprise plans, credits, claim locks, and territory locks
+- [Pricing](https://www.depoii.com/pricing): Enterprise and Custom plans, 1,000 monthly credits, AI picker (10 properties/mo), claim locks, and territory locks
 - [DFW Storm Exposure Study](https://www.depoii.com/research/dfw-commercial-roof-storm-exposure-study): Original research on DFW commercial roof storm exposure
-- [DFW Territory Brief Case Study](https://www.depoii.com/case-studies/dfw-commercial-roofing-territory-brief): 10-Roof Territory Brief case study
+- [DFW Commercial Workflow Case Study](https://www.depoii.com/case-studies/dfw-commercial-roofing-territory-brief): DFW commercial roofing workflow case study
 - [Depoii Web App](https://app.depoii.com/): Launch the interactive Depoii opportunity engine
 - [Sitemap](https://www.depoii.com/sitemap.xml): Full XML sitemap

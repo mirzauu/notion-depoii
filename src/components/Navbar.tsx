@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { DepoiiMark } from "./DepoiiLogo";
 import { DemoModal } from "./DemoModal";
-import { TrialDemoModal } from "./TrialDemoModal";
 import { PRODUCT_NAV_ITEMS } from "@/lib/products-data";
 
 const USE_CASES_LINKS = [
@@ -45,12 +44,12 @@ const RESEARCH_LINKS = [
   },
   {
     href: "/case-studies/dfw-commercial-roofing-territory-brief",
-    label: "DFW Territory Brief Case Study",
+    label: "DFW Commercial Workflow Case Study",
     detail: "Illustrative property workflows & outcome slots",
   },
 ];
 
-function dispatchModalEvent(eventName: "open-trial" | "open-demo", source: string) {
+function dispatchModalEvent(eventName: "open-demo", source: string) {
   if (typeof window !== "undefined") {
     window.dispatchEvent(new CustomEvent(eventName, { detail: { source } }));
   }
@@ -60,7 +59,6 @@ export function Navbar() {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [demoModalOpen, setDemoModalOpen] = useState(false);
-  const [trialModalOpen, setTrialModalOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<"product" | "use-cases" | "research" | null>(null);
   const navContainerRef = useRef<HTMLDivElement | null>(null);
@@ -77,26 +75,16 @@ export function Navbar() {
   useEffect(() => {
     const checkHash = () => {
       if (typeof window !== "undefined") {
-        if (window.location.hash === "#trial") {
-          window.history.replaceState(null, "", window.location.pathname || "/");
-          dispatchModalEvent("open-trial", "url_hash");
-        } else if (window.location.hash === "#demo") {
+        if (window.location.hash === "#demo") {
           window.history.replaceState(null, "", window.location.pathname || "/");
           dispatchModalEvent("open-demo", "url_hash");
         }
       }
     };
     const handleOpenDemo = () => setDemoModalOpen(true);
-    const handleOpenTrial = () => setTrialModalOpen(true);
 
     const handleDocumentClick = (e: MouseEvent) => {
       const target = e.target as HTMLElement | null;
-      const trialTarget = target?.closest('a[href="#trial"]');
-      if (trialTarget) {
-        e.preventDefault();
-        dispatchModalEvent("open-trial", "anchor_link");
-        return;
-      }
       const demoTarget = target?.closest('a[href="#demo"]');
       if (demoTarget) {
         e.preventDefault();
@@ -117,13 +105,11 @@ export function Navbar() {
     checkHash();
     window.addEventListener("hashchange", checkHash);
     window.addEventListener("open-demo", handleOpenDemo);
-    window.addEventListener("open-trial", handleOpenTrial);
     document.addEventListener("click", handleDocumentClick);
     window.addEventListener("keydown", handleKeyDown);
     return () => {
       window.removeEventListener("hashchange", checkHash);
       window.removeEventListener("open-demo", handleOpenDemo);
-      window.removeEventListener("open-trial", handleOpenTrial);
       document.removeEventListener("click", handleDocumentClick);
       window.removeEventListener("keydown", handleKeyDown);
     };
@@ -444,7 +430,6 @@ export function Navbar() {
       </header>
 
       <DemoModal isOpen={demoModalOpen} onClose={() => setDemoModalOpen(false)} />
-      <TrialDemoModal isOpen={trialModalOpen} onClose={() => setTrialModalOpen(false)} />
     </>
   );
 }

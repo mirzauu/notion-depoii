@@ -69,7 +69,7 @@ export const DEPOII_PRODUCTS: DepoiiProduct[] = [
     heroTitle: "Multi-decade history on 70,400+ commercial roofs.",
     heroLead:
       "Most prospecting tools dump a cold street address and a shell LLC. Depoii Archive assembles every building’s original structural baseline, 20-year membrane lifecycle, weather hits, and corporate operator into one verifiable timeline.",
-    primaryCtaLabel: "Pull 10 Dossiers Free",
+    primaryCtaLabel: "Book Archive Walkthrough",
     secondaryCtaLabel: "Book Archive Walkthrough",
     heroHighlights: [
       { value: "70,412", label: "DFW roof histories indexed" },
@@ -233,7 +233,7 @@ export const DEPOII_PRODUCTS: DepoiiProduct[] = [
           "Know which high-yield industrial zones have open room to dominate—and lock exclusive corridor access before competitors claim the territory seat.",
         bullets: [
           "Workspace access capped at 2 commercial contractors per DFW territory",
-          "Growth plans hold 27-day claim locks on pursued targets",
+          "Enterprise plans hold 27-day claim locks on pursued targets",
           "Enterprise seats reserve exclusive corridor priority",
         ],
         metricValue: "27 days",
@@ -442,8 +442,8 @@ export const DEPOII_PRODUCTS: DepoiiProduct[] = [
           "Tracks pursued status with 27-day claim locks",
           "Hands every lead cleanly into Field Briefs",
         ],
-        metricValue: "10 roofs",
-        metricLabel: "Complimentary custom DFW starter queue",
+        metricValue: "10/mo",
+        metricLabel: "AI picker properties matched monthly",
       },
     ],
     faqs: [
@@ -455,7 +455,7 @@ export const DEPOII_PRODUCTS: DepoiiProduct[] = [
       {
         question: "Can different crews or offices run separate Target Engine filters?",
         answer:
-          "Yes—Growth supports 3 seats and Enterprise supports up to 10 seats, allowing specialized repair, coating, and heavy industrial tear-off divisions to maintain separate corridor profiles.",
+          "Yes—Enterprise supports up to 10 seats and Custom plans support unlimited seats, allowing specialized repair, coating, and heavy industrial tear-off divisions to maintain separate corridor profiles.",
       },
       {
         question: "How accurate are the Est. Scope dollar figures?",
@@ -481,8 +481,8 @@ export const DEPOII_PRODUCTS: DepoiiProduct[] = [
     heroTitle: "Walk onto the roof with proof, not a cold pitch.",
     heroLead:
       "Institutional asset managers delete 'free roof inspection' emails on sight. Field Briefs transforms Depoii Archive, Storm Radar, and ownership lineage into sharp executive outreach notes and 1-page inspection walk-sheets before you pull into the lot.",
-    primaryCtaLabel: "Get 10 Sample Briefs Free",
-    secondaryCtaLabel: "Preview Estimator Walk-Sheet",
+    primaryCtaLabel: "Preview Estimator Walk-Sheet",
+    secondaryCtaLabel: "Book Field Briefs Walkthrough",
     heroHighlights: [
       { value: "1-page", label: "Print & tablet estimator walk-sheet" },
       { value: "C-suite", label: "Property-specific opening angle" },
@@ -561,9 +561,9 @@ export const DEPOII_PRODUCTS: DepoiiProduct[] = [
           "Yes. Briefs are structured with crisp subject lines, citation blocks, and concise executive messaging that reps can copy with one click or customize per account.",
       },
       {
-        question: "What do I get if I request a free 10-Roof Territory Brief?",
+        question: "How does Depoii select properties for our crew each month?",
         answer:
-          "We run your DFW corridor and square footage profile through Target Engine and send you 10 complete building walk-sheets—including timeline proof and owner lineage—within 24 hours.",
+          "The AI picker matches your DFW corridor, square-footage band, and preferred roof assemblies against 70,000+ building histories to surface 10 properties per month ready for outreach and walk-sheet prep.",
       },
     ],
   },

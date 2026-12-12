@@ -13,7 +13,7 @@ import {
 const PAGE_PATH = "/dfw-commercial-roofing-leads";
 const PAGE_TITLE = "DFW Commercial Roofing Leads | Target 70,000+ Roofs";
 const PAGE_DESCRIPTION =
-  "Filter 70,000+ Dallas-Fort Worth commercial roofs by square footage, roof age, NWS hail track, and municipal permit history. Get a 10-Roof Territory Brief in 24 hours.";
+  "Filter 70,000+ Dallas-Fort Worth commercial roofs by square footage, roof age, NWS hail track, and municipal permit history before jobs go to bid.";
 
 const FAQS = [
   {
@@ -27,14 +27,14 @@ const FAQS = [
       "You can filter across 25,000–50,000 sq ft, 50,000–150,000 sq ft, and 150,000+ sq ft industrial footprints, with a core sweet spot of 45,000 to 150,000 sq ft. Target systems include TPO, ballasted EPDM, modified bitumen, and fluid-applied coatings.",
   },
   {
-    question: "What arrives in the 10-Roof Territory Brief within 24 hours?",
+    question: "How does the AI picker deliver matched properties each month?",
     answer:
-      "You submit your roofing company name, target DFW corridors, and preferred square-footage band—no card required. Within 24 hours, Depoii delivers a 10-roof estimator walk-sheet with roof age, hail exposure, municipal permit status, and unmasked owner entity records.",
+      "You set your target DFW corridors, preferred square-footage band, and roof systems. Each month, the AI picker selects 10 commercial roofs in your sweet spot with roof age, hail exposure, municipal permit status, and unmasked owner entity records.",
   },
   {
-    question: "How do Growth claim locks and Enterprise territory locks work?",
+    question: "How do claim locks and Enterprise territory locks work?",
     answer:
-      "Starter ($249/mo annual) includes 300 monthly credits and 1 seat with no lock. Growth ($599/mo annual) adds 1,000 monthly credits, 3 seats, and a 27-day claim lock on pursued properties. Enterprise ($1,299/mo annual) adds 2,500 monthly credits, 10 seats, and 1 Exclusive Territory Lock, while workspace access is capped at 2 contractors per territory.",
+      "Enterprise ($1,299/mo annual) includes 1,000 monthly credits, AI picker (10 properties per month), 10 seats, a 27-day claim lock on pursued properties, and 1 Exclusive Territory Lock, while workspace access is capped at 2 contractors per territory. Custom plans support multiple territories, custom credit pools, and unlimited seats.",
   },
 ];
 
@@ -84,7 +84,7 @@ export default function DfwCommercialRoofingLeadsPage() {
         h1: "DFW commercial roofing leads built for crews.",
         subtitle:
           "Filter 70,000+ Dallas–Fort Worth commercial roofs by square footage, roof system, 20-year permit history, and National Weather Service hail tracks before jobs go to bid.",
-        trustNote: `10-Roof Territory Brief delivered ${PLATFORM_FACTS.territoryBriefOffer.deliverySla.toLowerCase()} · No card required · Workspace access capped at ${PLATFORM_FACTS.territoryCap}.`,
+        trustNote: `Walkthroughs scheduled ${PLATFORM_FACTS.walkthroughSla.toLowerCase()} · Workspace access capped at ${PLATFORM_FACTS.territoryCap}.`,
         imageSrc: "/assets/aerials/dcad-2501.jpg",
         imageAlt: "Commercial warehouse low-slope roof aerial in DFW industrial corridor",
         imageCaption: "Valwood Industrial Corridor · 68,400 sq ft",
@@ -110,9 +110,9 @@ export default function DfwCommercialRoofingLeadsPage() {
             source: "Depoii estimator planning model ($14.50/sq ft in DCAD dossiers)",
           },
           {
-            value: "24 hours",
-            label: "Custom 10-Roof Territory Brief turnaround",
-            source: "Delivered to your estimating team with no card required",
+            value: "10/mo",
+            label: "AI picker commercial properties per month",
+            source: "Matched to your target DFW corridors and square-footage band",
           },
         ],
       }}
@@ -166,7 +166,7 @@ export default function DfwCommercialRoofingLeadsPage() {
               { label: "Appraisal Rolls", value: "Dallas CAD (DCAD) & Tarrant CAD (TAD)" },
               { label: "Permit Archives", value: "Dallas & Irving commercial records" },
               { label: "Ownership Layer", value: "Texas Corporate Entity filings" },
-              { label: "Brief Turnaround", value: PLATFORM_FACTS.territoryBriefOffer.deliverySla, accent: true },
+              { label: "AI Picker", value: "10 properties / month", accent: true },
             ],
           },
         ],
@@ -304,7 +304,7 @@ export default function DfwCommercialRoofingLeadsPage() {
       faqs={{
         heading: "Frequently asked questions about DFW commercial roofing leads",
         intro:
-          "Details on building filters, territory exclusivity, and what arrives in your 10-Roof Territory Brief.",
+          "Details on building filters, AI picker matching, and territory exclusivity across DFW.",
         items: FAQS,
       }}
       relatedLinks={{
@@ -329,15 +329,15 @@ export default function DfwCommercialRoofingLeadsPage() {
           {
             title: "Workspace Plans & Territory Locks",
             description:
-              "Compare Starter ($249/mo), Growth ($599/mo with 27-day claim lock), and Enterprise ($1,299/mo exclusive lock).",
+              "Compare Enterprise ($1,299/mo with 1,000 monthly credits, AI picker 10 properties/mo, and 1 exclusive lock) and Custom multi-territory plans.",
             href: "/#pricing",
             ctaLabel: "View plans & pricing",
           },
         ],
       }}
       bottomCta={{
-        heading: "Get 10 DFW commercial roofs matched to your crew.",
-        body: "Send us your target corridors and square-footage band. We deliver your 10-Roof Territory Brief within 24 hours with zero card required.",
+        heading: "Inspect DFW commercial roofs matched to your crew.",
+        body: "Tell us your target corridors and square-footage band. Book a live walkthrough to review active properties in your zone.",
       }}
     />
   );

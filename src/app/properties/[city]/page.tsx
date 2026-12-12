@@ -181,7 +181,7 @@ export default async function CityPropertiesPage({ params }: CityPageProps) {
 
             <div className="mt-8">
               <ModalActionButtons
-                primaryLabel={`Get ${hub.cityName} 10-Roof Brief`}
+                primaryLabel={`Book ${hub.cityName} Walkthrough`}
                 source={`city_hub_${hub.citySlug}`}
               />
             </div>
@@ -199,7 +199,7 @@ export default async function CityPropertiesPage({ params }: CityPageProps) {
                 <p className="mt-2 text-[15.5px] text-[#4a4845] max-w-[680px]">
                   {hub.properties.length > 0
                     ? `Showing ${hub.properties.length} publicly published sample dossier${hub.properties.length === 1 ? "" : "s"} out of ${hub.verifiedAssetCount} ranked ${hub.cityName} commercial assets.`
-                    : `All ${hub.verifiedAssetCount} ranked ${hub.cityName} assets (${formatInt(hub.roofFootprintSqFt)} sq ft roof envelope) are indexed in our private workspace and available via a ${hub.cityName} Territory Brief.`}
+                    : `All ${hub.verifiedAssetCount} ranked ${hub.cityName} assets (${formatInt(hub.roofFootprintSqFt)} sq ft roof envelope) are indexed in our private workspace and available during a live ${hub.cityName} walkthrough.`}
                 </p>
               </div>
               <Link
@@ -264,11 +264,11 @@ export default async function CityPropertiesPage({ params }: CityPageProps) {
                     <span>{hub.verifiedAssetCount} Verified Assets Ready for Dispatch</span>
                   </div>
                   <p className="text-[15.5px] text-[#3f3e3b]">
-                    Individual street pages for {hub.cityName} are rolling out in verified batches. Request a {hub.cityName} 10-Roof Territory Brief to receive the top active properties in your size range within 24 hours.
+                    Individual street pages for {hub.cityName} are rolling out in verified batches. Book a {hub.cityName} walkthrough to review the top active properties in your size range live with our team.
                   </p>
                 </div>
                 <ModalActionButtons
-                  primaryLabel="Request City Brief"
+                  primaryLabel={`Book ${hub.cityName} Walkthrough`}
                   source={`city_empty_cta_${hub.citySlug}`}
                 />
               </div>

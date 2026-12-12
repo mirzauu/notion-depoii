@@ -99,7 +99,7 @@ export interface LandingPageTemplateProps {
   };
 }
 
-function triggerModal(eventName: "open-trial" | "open-demo", source: string) {
+function triggerModal(eventName: "open-demo", source: string) {
   if (typeof window !== "undefined") {
     window.dispatchEvent(new CustomEvent(eventName, { detail: { source } }));
   }
@@ -121,8 +121,8 @@ export function LandingPageTemplate({
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
   const activePillar = workflow.pillars[activePillarIndex] ?? workflow.pillars[0];
 
-  const primaryLabel = hero.primaryCtaLabel ?? "Get My 10-Roof Territory Brief";
-  const secondaryLabel = hero.secondaryCtaLabel ?? "Book walkthrough";
+  const primaryLabel = hero.primaryCtaLabel ?? "Book a Territory Walkthrough";
+  const secondaryLabel = hero.secondaryCtaLabel ?? "Sign up / Log in";
 
   return (
     <div className="min-h-[100svh] bg-white text-[#111110]">
@@ -166,19 +166,18 @@ export function LandingPageTemplate({
                 <div className="mt-8 flex flex-wrap items-center gap-3">
                   <button
                     type="button"
-                    onClick={() => triggerModal("open-trial", "landing_hero")}
+                    onClick={() => triggerModal("open-demo", "landing_hero")}
                     className="h-12 px-7 rounded-full bg-[#111110] hover:bg-[#2b2a28] text-white font-semibold text-[16px] transition-[transform,background-color] duration-150 active:scale-[0.98] inline-flex items-center gap-2 cursor-pointer"
                   >
                     <span>{primaryLabel}</span>
                     <ArrowRight className="w-4 h-4" />
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => triggerModal("open-demo", "landing_hero")}
-                    className="h-12 px-6 rounded-full bg-white hover:bg-[#eaeae7] text-[#111110] font-semibold text-[16px] transition-colors duration-150 cursor-pointer"
+                  <a
+                    href="https://app.depoii.com"
+                    className="h-12 px-6 rounded-full bg-white hover:bg-[#eaeae7] text-[#111110] font-semibold text-[16px] transition-colors duration-150 cursor-pointer inline-flex items-center justify-center"
                   >
                     {secondaryLabel}
-                  </button>
+                  </a>
                 </div>
 
                 <p className="mt-4 text-[14px] text-[#3a3835]">{hero.trustNote}</p>
@@ -550,19 +549,18 @@ export function LandingPageTemplate({
               <div className="flex flex-wrap items-center gap-3 shrink-0">
                 <button
                   type="button"
-                  onClick={() => triggerModal("open-trial", "landing_bottom_cta")}
+                  onClick={() => triggerModal("open-demo", "landing_bottom_cta")}
                   className="h-12 px-7 rounded-full bg-white text-[#111110] hover:bg-[#f5f5f4] font-semibold text-[15px] transition-colors inline-flex items-center gap-2 cursor-pointer"
                 >
                   <span>{bottomCta.primaryCtaLabel ?? primaryLabel}</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
-                <button
-                  type="button"
-                  onClick={() => triggerModal("open-demo", "landing_bottom_cta")}
-                  className="h-12 px-6 rounded-full bg-[#c2410c] hover:bg-[#9a3412] text-white font-semibold text-[15px] transition-colors cursor-pointer"
+                <a
+                  href="https://app.depoii.com"
+                  className="h-12 px-6 rounded-full bg-[#c2410c] hover:bg-[#9a3412] text-white font-semibold text-[15px] transition-colors cursor-pointer inline-flex items-center justify-center"
                 >
                   {bottomCta.secondaryCtaLabel ?? secondaryLabel}
-                </button>
+                </a>
               </div>
             </div>
           </div>

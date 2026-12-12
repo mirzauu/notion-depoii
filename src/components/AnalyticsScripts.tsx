@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation";
 import {
   GA_MEASUREMENT_ID,
   trackOpenDemo,
-  trackOpenTrial,
   trackPageView,
 } from "@/lib/analytics";
 
@@ -15,21 +14,14 @@ export function AnalyticsScripts() {
   const isFirstRenderRef = useRef(true);
 
   useEffect(() => {
-    const onOpenTrial = (event: Event) => {
-      const detail = (event as CustomEvent<{ source?: string }>).detail;
-      trackOpenTrial(detail?.source ?? "custom_event");
-    };
-
     const onOpenDemo = (event: Event) => {
       const detail = (event as CustomEvent<{ source?: string }>).detail;
       trackOpenDemo(detail?.source ?? "custom_event");
     };
 
-    window.addEventListener("open-trial", onOpenTrial);
     window.addEventListener("open-demo", onOpenDemo);
 
     return () => {
-      window.removeEventListener("open-trial", onOpenTrial);
       window.removeEventListener("open-demo", onOpenDemo);
     };
   }, []);

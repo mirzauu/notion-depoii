@@ -43,7 +43,7 @@ export function PropertyDirectorySearch({
 
       {filtered.length === 0 ? (
         <div className="rounded-2xl bg-[#f5f5f4] p-6 text-[15px] text-[#4a4845]">
-          No public pilot records matched &ldquo;{query}&rdquo;. Request a custom 10-Roof Territory Brief to inspect any of the 70,000+ DFW commercial properties in our full workspace.
+          No public pilot records matched &ldquo;{query}&rdquo;. Book a walkthrough or sign in to inspect any of the 70,000+ DFW commercial properties in our full workspace.
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
