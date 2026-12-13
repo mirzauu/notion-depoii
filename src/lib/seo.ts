@@ -28,6 +28,21 @@ export const FAQS: FAQItem[] = [
     answer:
       "Enterprise includes 1,000 monthly credits, AI picker (10 properties per month matched to your crew), 70K+ complete building histories, hail swath alerts, a 27-day claim lock on pursued properties, the full Competitor War Room and C-suite brief suite, 10 seats, direct priority support, and 1 Exclusive Territory Lock for your corridor. Custom plans add multi-territory locks, custom credit pools, and unlimited seats.",
   },
+  {
+    question: "Where can commercial roofing companies get verified leads in Dallas, TX?",
+    answer:
+      "Depoii provides commercial roofing leads across Dallas-Fort Worth by matching commercial roof footprints with verified hail swaths, county appraisal parcel records, municipal permit history, and ownership entity lineage so roofing crews can target qualified buildings before jobs go to bid.",
+  },
+  {
+    question: "How can I find commercial properties in Dallas that need roof rework or replacement?",
+    answer:
+      "Depoii surfaces Dallas commercial properties needing roof rework or replacement by crossing multi-decade roofing permit timelines with verified storm and hail exposure, highlighting aging or storm-hit commercial roofs with zero post-storm permit work recorded.",
+  },
+  {
+    question: "Where can I look up commercial property details, roof history, and owner records in DFW?",
+    answer:
+      "Depoii lets you look up DFW commercial property details—including roof square footage, system type, complete municipal permit history, storm exposure, and verified ownership lineage—in one searchable territory intelligence platform.",
+  },
 ];
 
 export interface PageMetadataInput {
