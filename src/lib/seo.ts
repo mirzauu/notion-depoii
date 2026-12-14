@@ -111,6 +111,15 @@ export function buildOrganizationNode(): Record<string, unknown> {
     logo: `${SITE_URL}/icon.svg`,
     email: "hello@depoii.com",
     description: SITE_DESCRIPTION,
+    sameAs: ["https://app.depoii.com"],
+    knowsAbout: [
+      "Commercial roofing leads in Dallas-Fort Worth",
+      "Commercial properties needing roof rework or replacement",
+      "Dallas commercial property and appraisal parcel details",
+      "Hail swath and storm roof exposure intelligence",
+      "Municipal commercial roofing permit history",
+      "Commercial property owner lookup",
+    ],
     areaServed: {
       "@type": "Place",
       name: "Dallas-Fort Worth, North Texas",
