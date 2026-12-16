@@ -11,7 +11,8 @@ import {
   formatInt,
   formatUsd,
   getAllCityHubs,
-  getAllIndexableProperties,
+  getFeaturedDirectoryProperties,
+  getIndexablePropertyCount,
 } from "@/lib/properties-data";
 import {
   buildBreadcrumbListJsonLd,
@@ -35,9 +36,14 @@ export const metadata: Metadata = buildPageMetadata({
   imageAlt: "Dallas-Fort Worth commercial roof intelligence directory",
 });
 
-export default function PropertiesDirectoryPage() {
-  const cityHubs = getAllCityHubs();
-  const properties = getAllIndexableProperties();
+export const revalidate = 3600;
+
+export default async function PropertiesDirectoryPage() {
+  const [cityHubs, properties, totalPublishedCount] = await Promise.all([
+    getAllCityHubs(),
+    getFeaturedDirectoryProperties(24),
+    getIndexablePropertyCount(),
+  ]);
 
   const breadcrumbId = `${SITE_URL}${PAGE_PATH}#breadcrumb`;
   const jsonLd = composeJsonLdGraph([
@@ -106,10 +112,14 @@ export default function PropertiesDirectoryPage() {
             <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-[780px]">
               <div className="rounded-xl bg-white p-4 border border-black/[0.06]">
                 <div className="text-[26px] font-bold text-[#111110]">
-                  {COMBINED_SECTOR1_SECTOR4_TOTALS.totalAssets}
+                  {totalPublishedCount > COMBINED_SECTOR1_SECTOR4_TOTALS.totalAssets
+                    ? formatInt(totalPublishedCount)
+                    : COMBINED_SECTOR1_SECTOR4_TOTALS.totalAssets}
                 </div>
                 <div className="text-[13.5px] text-[#4a4845]">
-                  Verified Sector 1 &amp; 4 Ranked Assets
+                  {totalPublishedCount > COMBINED_SECTOR1_SECTOR4_TOTALS.totalAssets
+                    ? "Published Commercial Roof Records"
+                    : "Verified Sector 1 & 4 Ranked Assets"}
                 </div>
               </div>
               <div className="rounded-xl bg-white p-4 border border-black/[0.06]">

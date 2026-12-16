@@ -18,10 +18,11 @@ import { COMBINED_SECTOR1_SECTOR4_TOTALS } from "@/lib/dfw-data";
 import {
   formatInt,
   formatUsd,
-  getAllIndexableProperties,
   getPropertyByCityAndSlug,
   getRelatedProperties,
+  getTopIndexablePropertiesForBuild,
   meetsIndexRichnessGate,
+  STATIC_BUILD_PROPERTY_CAP,
 } from "@/lib/properties-data";
 import {
   buildBreadcrumbListJsonLd,
@@ -41,17 +42,14 @@ interface PropertyDetailPageProps {
 }
 
 export async function generateStaticParams() {
-  return getAllIndexableProperties().map((prop) => ({
-    city: prop.citySlug,
-    slug: prop.slug,
-  }));
+  return getTopIndexablePropertiesForBuild(STATIC_BUILD_PROPERTY_CAP);
 }
 
 export async function generateMetadata({
   params,
 }: PropertyDetailPageProps): Promise<Metadata> {
   const { city, slug } = await params;
-  const prop = getPropertyByCityAndSlug(city, slug);
+  const prop = await getPropertyByCityAndSlug(city, slug);
   if (!prop) return {};
 
   const path = `/properties/${prop.citySlug}/${prop.slug}`;
@@ -77,7 +75,7 @@ export default async function PropertyDetailPage({
   params,
 }: PropertyDetailPageProps) {
   const { city, slug } = await params;
-  const prop = getPropertyByCityAndSlug(city, slug);
+  const prop = await getPropertyByCityAndSlug(city, slug);
   if (!prop) {
     notFound();
   }
@@ -86,7 +84,7 @@ export default async function PropertyDetailPage({
   const pageTitle = `${prop.address}, ${prop.city} TX — Roof & Permit Data`;
   const pageDescription = `Verified public commercial building and roof exposure dossier for ${prop.address} in ${prop.city}, Texas.`;
   const breadcrumbId = `${SITE_URL}${pagePath}#breadcrumb`;
-  const related = getRelatedProperties(prop, 4);
+  const related = await getRelatedProperties(prop, 4);
 
   const jsonLd = composeJsonLdGraph([
     buildWebPageJsonLd({

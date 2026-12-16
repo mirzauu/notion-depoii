@@ -26,17 +26,19 @@ export const revalidate = 86400;
 
 interface CityPageProps {
   params: Promise<{ city: string }>;
+  searchParams?: Promise<{ page?: string }>;
 }
 
 export async function generateStaticParams() {
-  return getAllCityHubs().map((hub) => ({ city: hub.citySlug }));
+  const hubs = await getAllCityHubs();
+  return hubs.map((hub) => ({ city: hub.citySlug }));
 }
 
 export async function generateMetadata({
   params,
 }: CityPageProps): Promise<Metadata> {
   const { city } = await params;
-  const hub = getCityHubBySlug(city);
+  const hub = await getCityHubBySlug(city);
   if (!hub) return {};
 
   const path = `/properties/${hub.citySlug}`;
@@ -52,9 +54,19 @@ export async function generateMetadata({
   });
 }
 
-export default async function CityPropertiesPage({ params }: CityPageProps) {
+export default async function CityPropertiesPage({
+  params,
+  searchParams,
+}: CityPageProps) {
   const { city } = await params;
-  const hub = getCityHubBySlug(city);
+  const resolvedSearch = searchParams ? await searchParams : {};
+  const parsedPage = Number(resolvedSearch?.page || "1");
+  const page = Number.isFinite(parsedPage) && parsedPage > 0 ? Math.floor(parsedPage) : 1;
+
+  const [hub, allHubs] = await Promise.all([
+    getCityHubBySlug(city, { page }),
+    getAllCityHubs(),
+  ]);
   if (!hub) {
     notFound();
   }
@@ -93,7 +105,7 @@ export default async function CityPropertiesPage({ params }: CityPageProps) {
     ),
   ]);
 
-  const siblingHubs = getAllCityHubs()
+  const siblingHubs = allHubs
     .filter((h) => h.citySlug !== hub.citySlug)
     .slice(0, 4);
 
@@ -198,7 +210,7 @@ export default async function CityPropertiesPage({ params }: CityPageProps) {
                 </h2>
                 <p className="mt-2 text-[15.5px] text-[#4a4845] max-w-[680px]">
                   {hub.properties.length > 0
-                    ? `Showing ${hub.properties.length} publicly published sample dossier${hub.properties.length === 1 ? "" : "s"} out of ${hub.verifiedAssetCount} ranked ${hub.cityName} commercial assets.`
+                    ? `Showing ${hub.properties.length} publicly published record${hub.properties.length === 1 ? "" : "s"} (Page ${hub.page} of ${hub.totalPages}) out of ${formatInt(hub.verifiedAssetCount)} ranked ${hub.cityName} commercial assets.`
                     : `All ${hub.verifiedAssetCount} ranked ${hub.cityName} assets (${formatInt(hub.roofFootprintSqFt)} sq ft roof envelope) are indexed in our private workspace and available during a live ${hub.cityName} walkthrough.`}
                 </p>
               </div>
@@ -211,6 +223,7 @@ export default async function CityPropertiesPage({ params }: CityPageProps) {
             </div>
 
             {hub.properties.length > 0 ? (
+              <>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 {hub.properties.map((prop) => (
                   <Link
@@ -256,6 +269,47 @@ export default async function CityPropertiesPage({ params }: CityPageProps) {
                   </Link>
                 ))}
               </div>
+              {hub.totalPages > 1 ? (
+                <nav
+                  aria-label="City property pagination"
+                  className="pt-4 flex items-center justify-between border-t border-black/[0.06]"
+                >
+                  {hub.page > 1 ? (
+                    <Link
+                      href={
+                        hub.page === 2
+                          ? `/properties/${hub.citySlug}`
+                          : `/properties/${hub.citySlug}?page=${hub.page - 1}`
+                      }
+                      className="px-4 py-2 rounded-lg bg-[#f5f5f4] hover:bg-[#ecece9] text-[14px] font-semibold text-[#111110]"
+                    >
+                      ← Previous Page
+                    </Link>
+                  ) : (
+                    <span className="text-[14px] text-[#8a8680]">
+                      ← Previous Page
+                    </span>
+                  )}
+
+                  <span className="text-[14px] text-[#4a4845] font-medium">
+                    Page {hub.page} of {hub.totalPages}
+                  </span>
+
+                  {hub.page < hub.totalPages ? (
+                    <Link
+                      href={`/properties/${hub.citySlug}?page=${hub.page + 1}`}
+                      className="px-4 py-2 rounded-lg bg-[#f5f5f4] hover:bg-[#ecece9] text-[14px] font-semibold text-[#111110]"
+                    >
+                      Next Page →
+                    </Link>
+                  ) : (
+                    <span className="text-[14px] text-[#8a8680]">
+                      Next Page →
+                    </span>
+                  )}
+                </nav>
+              ) : null}
+              </>
             ) : (
               <div className="rounded-2xl bg-[#f5f5f4] p-7 border border-black/[0.06] flex flex-col sm:flex-row sm:items-center justify-between gap-6">
                 <div className="space-y-2 max-w-[640px]">
