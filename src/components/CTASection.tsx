@@ -298,9 +298,7 @@ export function CTASection() {
         {/* Contact info Callout */}
         <div className="mt-12 max-w-3xl mx-auto rounded-2xl border border-neutral-200/90 bg-white p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xs">
           <div className="flex items-center gap-3.5">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-neutral-100">
-              <DepoiiMark className="size-5 text-neutral-900" />
-            </div>
+            <DepoiiMark className="size-9 shrink-0" />
             <p className="text-xs sm:text-[13.5px] leading-relaxed text-neutral-600">
               <strong className="text-neutral-950 font-semibold">Strict Territory Exclusivity:</strong> Depoii continuously tracks commercial opportunities across DFW corridors. Your briefing reveals active targets in your zone before locking territory exclusivity.
             </p>
@@ -336,8 +334,8 @@ export function CTASection() {
             </button>
 
             {/* Modal Icon */}
-            <div className="mx-auto mb-4 flex h-11 w-11 items-center justify-center rounded-full bg-neutral-100">
-              <DepoiiMark className="size-6 text-neutral-900" />
+            <div className="mx-auto mb-4 flex justify-center">
+              <DepoiiMark className="size-10" />
             </div>
 
             {submitted ? (

@@ -1,5 +1,8 @@
 import React from "react";
 
+export const DEPOII_BRAND_GREEN = "#012928";
+export const DEPOII_BRAND_CREAM = "#f7f3ea";
+
 const ARMS = 7;
 const STEPS = 5;
 
@@ -47,7 +50,8 @@ export function DepoiiMark({
       aria-label={title}
       className={`shrink-0 ${className}`}
     >
-      <g fill="currentColor">
+      <rect x="-50" y="-50" width="100" height="100" rx="22" fill={DEPOII_BRAND_GREEN} />
+      <g fill={DEPOII_BRAND_CREAM} transform="scale(0.84)">
         {SPIRAL_BLOCKS.map((b) => (
           <rect
             key={b.key}
